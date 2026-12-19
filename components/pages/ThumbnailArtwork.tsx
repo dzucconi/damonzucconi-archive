@@ -12,10 +12,6 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
     title
     material
     year
-    price {
-      amount
-      was
-    }
     images(limit: 1, state: PUBLISHED) {
       placeholder: resized(width: 50, height: 50, blur: 10) {
         urls {
@@ -37,12 +33,12 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
 
 type ThumbnailArtworkProps = {
   artwork: ThumbnailArtwork_ArtworkFragment;
-  displayPrice?: boolean;
+  price?: { amount: string; was?: string | null } | null;
 };
 
 export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
   artwork,
-  displayPrice = false,
+  price,
 }) => {
   const [image] = artwork.images;
 
@@ -61,7 +57,7 @@ export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
         as="a"
         position="relative"
       >
-        {displayPrice && artwork.price && (
+        {price && (
           <Box
             position="absolute"
             top={20}
@@ -74,10 +70,10 @@ export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
             py={1}
             borderRadius={2}
           >
-            {artwork.price.was && (
-              <Strikethrough>{artwork.price.was}</Strikethrough>
+            {price.was && (
+              <Strikethrough>{price.was}</Strikethrough>
             )}{" "}
-            {artwork.price.amount}
+            {price.amount}
           </Box>
         )}
 

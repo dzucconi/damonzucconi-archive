@@ -20,9 +20,14 @@ const TAG_SHOW_QUERY = gql`
       description(format: HTML)
       title
       display_prices
-      artworks {
-        id
-        ...ThumbnailArtwork_artwork
+      entries {
+        artwork {
+          ...ThumbnailArtwork_artwork
+        }
+        price {
+          amount
+          was
+        }
       }
     }
   }
@@ -47,7 +52,7 @@ export const TagShowPage = () => {
   }
 
   const { tag } = data;
-  const { artworks } = tag;
+  const { entries } = tag;
 
   return (
     <>
@@ -74,12 +79,12 @@ export const TagShowPage = () => {
 
         <Stack spacing={6}>
           <Grid cellSize={["9rem", "10rem", "14rem"]}>
-            {artworks.map((artwork) => {
+            {entries.map(({artwork, price}) => {
               return (
                 <ThumbnailArtwork
                   key={artwork.id}
                   artwork={artwork}
-                  displayPrice={tag.display_prices}
+                  price={tag.display_prices ? price : null}
                 />
               );
             })}

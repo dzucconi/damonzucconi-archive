@@ -1,6 +1,5 @@
 overwrite: true
-schema: "https://api.damonzucconi.com/graph"
-# schema: "http://localhost:5001/graph"
+schema: "${NEXT_PUBLIC_GRAPHQL_ENDPOINT:https://api.damonzucconi.com/graph}"
 documents:
   - pages/**/*.tsx
   - components/**/*.tsx

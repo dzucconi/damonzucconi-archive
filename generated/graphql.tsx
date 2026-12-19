@@ -1344,6 +1344,7 @@ export type Tag = {
   created_at: Scalars['String'];
   description?: Maybe<Scalars['String']>;
   display_prices: Scalars['Boolean'];
+  entries: Array<TagEntry>;
   id: Scalars['String'];
   slug: Scalars['String'];
   state: State;
@@ -1385,6 +1386,12 @@ export type TagAttributes = {
   state?: InputMaybe<State>;
   title: Scalars['String'];
   visibility?: InputMaybe<VisibilityEnum>;
+};
+
+export type TagEntry = {
+  __typename?: 'TagEntry';
+  artwork: Artwork;
+  price?: Maybe<Price>;
 };
 
 export type UpdateArtworkAttributes = {
@@ -1609,7 +1616,7 @@ export type SearchQuery = { __typename?: 'Query', artworks: Array<{ __typename?:
 
 export type Thumbnail_ImageFragment = { __typename?: 'Image', width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } };
 
-export type ThumbnailArtwork_ArtworkFragment = { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, price?: { __typename?: 'Price', amount: string, was?: string | null } | null, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> };
+export type ThumbnailArtwork_ArtworkFragment = { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> };
 
 export type Tombstone_ArtworkFragment = { __typename?: 'Artwork', title: string, material?: string | null, duration?: string | null, year: number, gloss?: string | null, collector_byline?: string | null, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null };
 
@@ -1677,7 +1684,7 @@ export type ExhibitionsShowQueryVariables = Exact<{
 }>;
 
 
-export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, price?: { __typename?: 'Price', amount: string, was?: string | null } | null, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }> } };
+export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }> } };
 
 export type ExhibitionSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1694,7 +1701,7 @@ export type ArtworksIndexQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksIndexQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, price?: { __typename?: 'Price', amount: string, was?: string | null } | null, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
+export type ArtworksIndexQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
 
 export type ArtworksTableQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1706,7 +1713,7 @@ export type TagShowQueryVariables = Exact<{
 }>;
 
 
-export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, description?: string | null, title: string, display_prices: boolean, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, price?: { __typename?: 'Price', amount: string, was?: string | null } | null, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> } };
+export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, description?: string | null, title: string, display_prices: boolean, entries: Array<{ __typename?: 'TagEntry', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }, price?: { __typename?: 'Price', amount: string, was?: string | null } | null }> } };
 
 export type TagSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1809,10 +1816,6 @@ export const ThumbnailArtwork_ArtworkFragmentDoc = gql`
   title
   material
   year
-  price {
-    amount
-    was
-  }
   images(limit: 1, state: PUBLISHED) {
     placeholder: resized(width: 50, height: 50, blur: 10) {
       urls {
@@ -2220,9 +2223,14 @@ export const TagShowQueryDocument = gql`
     description(format: HTML)
     title
     display_prices
-    artworks {
-      id
-      ...ThumbnailArtwork_artwork
+    entries {
+      artwork {
+        ...ThumbnailArtwork_artwork
+      }
+      price {
+        amount
+        was
+      }
     }
   }
 }
