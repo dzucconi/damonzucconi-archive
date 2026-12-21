@@ -3,7 +3,10 @@ import Link from "next/link";
 import { FC } from "react";
 import styled from "styled-components";
 import { gql } from "urql";
-import { ThumbnailArtwork_ArtworkFragment } from "../../generated/graphql";
+import type {
+  ThumbnailArtwork_ArtworkFragment,
+  ThumbnailArtwork_PriceFragment,
+} from "../../generated/graphql";
 
 export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
   fragment ThumbnailArtwork_artwork on Artwork {
@@ -31,9 +34,16 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
   }
 `;
 
+export const THUMBNAIL_ARTWORK_PRICE_FRAGMENT = gql`
+  fragment ThumbnailArtwork_price on Price {
+    amount
+    was
+  }
+`;
+
 type ThumbnailArtworkProps = {
   artwork: ThumbnailArtwork_ArtworkFragment;
-  price?: { amount: string; was?: string | null } | null;
+  price?: ThumbnailArtwork_PriceFragment | null;
 };
 
 export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({

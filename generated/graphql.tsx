@@ -1618,6 +1618,8 @@ export type Thumbnail_ImageFragment = { __typename?: 'Image', width?: number | n
 
 export type ThumbnailArtwork_ArtworkFragment = { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> };
 
+export type ThumbnailArtwork_PriceFragment = { __typename?: 'Price', amount: string, was?: string | null };
+
 export type Tombstone_ArtworkFragment = { __typename?: 'Artwork', title: string, material?: string | null, duration?: string | null, year: number, gloss?: string | null, collector_byline?: string | null, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null };
 
 export type NotFoundArtworksQueryVariables = Exact<{ [key: string]: never; }>;
@@ -1832,6 +1834,12 @@ export const ThumbnailArtwork_ArtworkFragmentDoc = gql`
       }
     }
   }
+}
+    `;
+export const ThumbnailArtwork_PriceFragmentDoc = gql`
+    fragment ThumbnailArtwork_price on Price {
+  amount
+  was
 }
     `;
 export const Tombstone_ArtworkFragmentDoc = gql`
@@ -2228,13 +2236,13 @@ export const TagShowQueryDocument = gql`
         ...ThumbnailArtwork_artwork
       }
       price {
-        amount
-        was
+        ...ThumbnailArtwork_price
       }
     }
   }
 }
-    ${ThumbnailArtwork_ArtworkFragmentDoc}`;
+    ${ThumbnailArtwork_ArtworkFragmentDoc}
+${ThumbnailArtwork_PriceFragmentDoc}`;
 
 export function useTagShowQuery(options: Omit<Urql.UseQueryArgs<TagShowQueryVariables>, 'query'>) {
   return Urql.useQuery<TagShowQuery, TagShowQueryVariables>({ query: TagShowQueryDocument, ...options });

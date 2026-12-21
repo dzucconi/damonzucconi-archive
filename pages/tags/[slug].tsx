@@ -8,6 +8,7 @@ import { Meta } from "../../components/core/Meta";
 import { buildGetStaticProps, client, withUrql } from "../../lib/urql";
 import {
   THUMBNAIL_ARTWORK_FRAGMENT,
+  THUMBNAIL_ARTWORK_PRICE_FRAGMENT,
   ThumbnailArtwork,
 } from "../../components/pages/ThumbnailArtwork";
 import { DefinitionList } from "../../components/core/DefinitionList";
@@ -25,13 +26,13 @@ const TAG_SHOW_QUERY = gql`
           ...ThumbnailArtwork_artwork
         }
         price {
-          amount
-          was
+          ...ThumbnailArtwork_price
         }
       }
     }
   }
   ${THUMBNAIL_ARTWORK_FRAGMENT}
+  ${THUMBNAIL_ARTWORK_PRICE_FRAGMENT}
 `;
 
 export const TagShowPage = () => {
