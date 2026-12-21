@@ -10,8 +10,9 @@ import {
   ssrExchange,
 } from "urql";
 
-export const GRAPHQL_ENDPOINT = "https://api.damonzucconi.com/graph";
-// export const GRAPHQL_ENDPOINT = "http://localhost:5001/graph";
+export const GRAPHQL_ENDPOINT =
+  process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT ||
+  "https://api.damonzucconi.com/graph";
 
 type UrqlState = SSRData;
 

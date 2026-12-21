@@ -3,7 +3,10 @@ import Link from "next/link";
 import { FC } from "react";
 import styled from "styled-components";
 import { gql } from "urql";
-import { ThumbnailArtwork_ArtworkFragment } from "../../generated/graphql";
+import type {
+  ThumbnailArtwork_ArtworkFragment,
+  ThumbnailArtwork_PriceFragment,
+} from "../../generated/graphql";
 
 export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
   fragment ThumbnailArtwork_artwork on Artwork {
@@ -12,10 +15,6 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
     title
     material
     year
-    price {
-      amount
-      was
-    }
     images(limit: 1, state: PUBLISHED) {
       placeholder: resized(width: 50, height: 50, blur: 10) {
         urls {
@@ -35,14 +34,21 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
   }
 `;
 
+export const THUMBNAIL_ARTWORK_PRICE_FRAGMENT = gql`
+  fragment ThumbnailArtwork_price on Price {
+    amount
+    was
+  }
+`;
+
 type ThumbnailArtworkProps = {
   artwork: ThumbnailArtwork_ArtworkFragment;
-  displayPrice?: boolean;
+  price?: ThumbnailArtwork_PriceFragment | null;
 };
 
 export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
   artwork,
-  displayPrice = false,
+  price,
 }) => {
   const [image] = artwork.images;
 
@@ -61,7 +67,7 @@ export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
         as="a"
         position="relative"
       >
-        {displayPrice && artwork.price && (
+        {price && (
           <Box
             position="absolute"
             top={20}
@@ -74,10 +80,10 @@ export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
             py={1}
             borderRadius={2}
           >
-            {artwork.price.was && (
-              <Strikethrough>{artwork.price.was}</Strikethrough>
+            {price.was && (
+              <Strikethrough>{price.was}</Strikethrough>
             )}{" "}
-            {artwork.price.amount}
+            {price.amount}
           </Box>
         )}
 
