@@ -1,6 +1,4 @@
 /** @type {import('next').NextConfig} */
-const path = require("node:path");
-
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
@@ -15,25 +13,6 @@ const nextConfig = {
         ],
       },
     ];
-  },
-  compiler: {
-    styledComponents: true,
-  },
-  turbopack: {
-    resolveAlias: {
-      "styled-components": "./node_modules/styled-components",
-    },
-  },
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "styled-components": path.join(
-        __dirname,
-        "node_modules/styled-components"
-      ),
-    };
-
-    return config;
   },
 };
 

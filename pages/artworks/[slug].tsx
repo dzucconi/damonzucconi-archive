@@ -1,6 +1,7 @@
+import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
 import { useRouter } from "next/router";
-import { Box, Stack, HTML, Grid } from "@auspices/eos/client";
+import { Joined, Prose, Stack } from "@auspices/iris";
 import {
   Tombstone,
   TOMBSTONE_ARTWORK_FRAGMENT,
@@ -139,50 +140,44 @@ export const ArtworksShowPage = () => {
         image={artwork.metaImages?.[0]?.resized?.urls?.src}
       />
 
-      <Stack direction="vertical" spacing={8}>
-        <Stack width="fit-content">
+      <Stack className="sections">
+        <Joined direction="vertical" className="fit">
           <Back />
 
           <Tombstone artwork={artwork} />
 
           <Resources artwork={artwork} />
-        </Stack>
+        </Joined>
 
         {artwork.src && (
-          <Stack direction="vertical" spacing={6}>
-            <Box position="relative">
+          <Stack className="section">
+            <div style={{ position: "relative" }}>
               <UrlBar href={artwork.src} target="_blank">
                 {artwork.src}
               </UrlBar>
 
-              <Box
-                position="absolute"
-                fontSize={0}
-                right={0}
-                top="100%"
-                p={3}
-                color="secondary"
-                as="a"
+              <a
+                className="open-work"
                 href={artwork.src}
                 target="_blank"
                 tabIndex={-1}
               >
                 Open work in new tab
-              </Box>
-            </Box>
+              </a>
+            </div>
           </Stack>
         )}
 
         {artwork.embeds.length > 0 && (
-          <Stack direction="vertical" spacing={6}>
+          <Stack className="section">
             {artwork.embeds.map((embed) => (
-              <Embed key={embed.id} html={embed.html!} mx="auto" />
+              <Embed key={embed.id} html={embed.html!} />
             ))}
           </Stack>
         )}
 
         {artwork.intent === "DEFAULT" && artwork.images.length > 0 && (
-          <Stack direction="vertical" spacing={6}>
+          <Stack className="section">
             {artwork.images.map((image, i) => {
               return (
                 <Figure
@@ -197,9 +192,9 @@ export const ArtworksShowPage = () => {
         )}
 
         {artwork.intent === "CANONICAL" && artwork.images.length > 0 && (
-          // Wrapped in <Box> to prevent overflow on Mobile Safari
-          <Box>
-            <Grid cellSize={["9rem", "10rem", "14rem"]}>
+          // Wrapped in <div> to prevent overflow on Mobile Safari
+          <div>
+            <ArchiveGrid>
               {artwork.images.map((image, i) => {
                 return (
                   <Thumbnail
@@ -210,66 +205,57 @@ export const ArtworksShowPage = () => {
                   />
                 );
               })}
-            </Grid>
-          </Box>
+            </ArchiveGrid>
+          </div>
         )}
 
         {audioTracks.length > 0 && <AudioPlayerList tracks={audioTracks} />}
 
         {nonAudioAttachments.length > 0 && (
-          <Stack direction="vertical" spacing={3}>
+          <Stack gap="small">
             {nonAudioAttachments.map((attachment) => {
               return (
-                <Box
+                <a
+                  className="external work-link"
                   key={attachment.url}
-                  as="a"
                   href={attachment.url}
                   target="_blank"
-                  lineHeight={2}
-                  fontSize={3}
-                  color="external"
-                  textAlign="center"
                 >
                   {attachment.title}
-                </Box>
+                </a>
               );
             })}
           </Stack>
         )}
 
         {nonAudioLinks.length > 0 && (
-          <Stack direction="vertical" spacing={2} textAlign="center">
+          <Stack style={{ gap: ".25rem" }}>
             {nonAudioLinks.map((link) => {
               return (
-                <Box
+                <a
+                  className="external work-link"
                   key={link.url}
-                  as="a"
                   href={link.url}
                   target="_blank"
-                  lineHeight={2}
-                  fontSize={3}
-                  color="external"
                 >
                   {link.title}
-                </Box>
+                </a>
               );
             })}
           </Stack>
         )}
 
         {artwork.description && (
-          <Box>
-            <HTML
-              html={artwork.description}
-              mx="auto"
-              lineHeight={2}
-              fontSize={3}
-              maxWidth={["100%", "100%", "75%", "60%"]}
-              textAlign={
-                (artwork.descriptionPlain?.length ?? 0) > 99 ? "left" : "center"
-              }
-            />
-          </Box>
+          <Prose
+            className="description"
+            style={{
+              textAlign:
+                (artwork.descriptionPlain?.length ?? 0) > 99
+                  ? "left"
+                  : "center",
+            }}
+            dangerouslySetInnerHTML={{ __html: artwork.description }}
+          />
         )}
       </Stack>
     </>

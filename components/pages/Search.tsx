@@ -1,13 +1,6 @@
 import { gql } from "urql";
-import {
-  Box,
-  Button,
-  ClearableInput,
-  ClearableInputProps,
-  Loading,
-  Stack,
-} from "@auspices/eos/client";
-import { FC, useEffect, useRef, useState } from "react";
+import { ButtonLink, ClearableInput, Joined } from "@auspices/iris";
+import { useEffect, useRef, useState } from "react";
 import { useSearchQuery } from "../../generated/graphql";
 import Link from "next/link";
 import { useKeyboardListNavigation } from "use-keyboard-list-navigation";
@@ -23,15 +16,7 @@ gql`
   }
 `;
 
-type SearchProps = ClearableInputProps & {
-  loading?: boolean;
-};
-
-export const Search: FC<SearchProps> = ({
-  loading: _loading = false,
-  variant = "default",
-  ...rest
-}) => {
+export function Search() {
   const ref = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -59,9 +44,11 @@ export const Search: FC<SearchProps> = ({
 
   const filtered =
     !fetching && data && query !== ""
-      ? data.artworks.filter((artwork) => {
-          return artwork.title.toLowerCase().includes(query.toLowerCase());
-        })
+      ? data.artworks
+          .filter((artwork) => {
+            return artwork.title.toLowerCase().includes(query.toLowerCase());
+          })
+          .slice(0, 5)
       : [];
 
   const router = useRouter();
@@ -79,49 +66,30 @@ export const Search: FC<SearchProps> = ({
   }
 
   return (
-    <Box position="relative">
-      <Loading px={0} py={0} borderWidth={0} loading={_loading}>
-        <ClearableInput
-          ref={ref}
-          variant={variant}
-          placeholder={_loading ? "Loading" : "Search"}
-          onChange={setQuery}
-          {...rest}
-        />
-      </Loading>
-
+    <div className="search">
+      <ClearableInput
+        ref={ref}
+        aria-label="Search"
+        placeholder="Search"
+        value={query}
+        onValueChange={setQuery}
+      />
       {filtered.length > 0 && (
-        <Stack
-          position="absolute"
-          top="100%"
-          marginTop="-1px"
-          left={0}
-          right={0}
-          zIndex={10}
-        >
-          {filtered.slice(0, 5).map((artwork, i) => {
-            return (
-              <Box key={artwork.id}>
-                <Link
-                  href={`/artworks/${artwork.slug}`}
-                  passHref
-                  legacyBehavior
-                >
-                  <Button
-                    as="a"
-                    variant="small"
-                    width="100%"
-                    highlighted={index === i}
-                    justifyContent="flex-start"
-                  >
-                    {artwork.title}
-                  </Button>
-                </Link>
-              </Box>
-            );
-          })}
-        </Stack>
+        <Joined size="small" direction="vertical" className="search-results">
+          {filtered.map((artwork, i) => (
+            <Link
+              key={artwork.id}
+              href={"/artworks/" + artwork.slug}
+              passHref
+              legacyBehavior
+            >
+              <ButtonLink aria-current={index === i || undefined}>
+                {artwork.title}
+              </ButtonLink>
+            </Link>
+          ))}
+        </Joined>
       )}
-    </Box>
+    </div>
   );
-};
+}

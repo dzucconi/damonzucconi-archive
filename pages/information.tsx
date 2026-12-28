@@ -1,13 +1,4 @@
-import {
-  Box,
-  Button,
-  Caret,
-  Cell,
-  Dropdown,
-  Input,
-  PaneOption,
-  Stack,
-} from "@auspices/eos/client";
+import { Button, Cell, Input, Joined, Select, Stack } from "@auspices/iris";
 import { DefinitionList } from "../components/core/DefinitionList";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Meta } from "../components/core/Meta";
@@ -22,13 +13,11 @@ const THEME_OPTIONS = [
 const InformationPage = () => {
   const { theme, setTheme } = useTheme();
 
-  const selectedLabel =
-    THEME_OPTIONS.find((o) => o.value === theme)?.label ?? "System";
   return (
     <>
       <Meta title="Information" />
 
-      <Stack spacing={6}>
+      <Stack className="section">
         <DefinitionList
           definitions={[
             {
@@ -127,41 +116,40 @@ const InformationPage = () => {
           ]}
         />
 
-        <Box
-          as="form"
+        <form
           action="//damonzucconi.us10.list-manage.com/subscribe/post?u=70514bcb9018b1c17643e3cad&amp;id=e19d56df5e"
           method="post"
           target="_blank"
           noValidate
         >
-          <Stack width="fit-content" maxWidth="100%">
+          <Joined direction="vertical" className="fit">
             <Cell>POPULAR SUBSCRIPTION TO THE MEMORY OF DOT COM</Cell>
 
-            <Stack direction="horizontal">
+            <Joined direction="horizontal">
               <Input
                 placeholder="Your email?"
-                flex="1"
+                style={{ flex: 1 }}
+                aria-label="Your email"
                 name="EMAIL"
                 type="email"
                 required
-                minWidth={0}
               />
 
-              <Box position="absolute" left={-5000}>
+              <div style={{ position: "absolute", left: -5000 }}>
                 <input
                   type="text"
                   name="b_70514bcb9018b1c17643e3cad_e19d56df5e"
                   tabIndex={-1}
-                  value=""
+                  defaultValue=""
                 />
-              </Box>
+              </div>
 
               <Button type="submit" name="subscribe">
                 Subscribe
               </Button>
-            </Stack>
-          </Stack>
-        </Box>
+            </Joined>
+          </Joined>
+        </form>
 
         <DefinitionList
           definitions={[
@@ -173,7 +161,6 @@ const InformationPage = () => {
                   definition: "github.com/dzucconi/damonzucconi-archive",
                   href: "https://github.com/dzucconi/damonzucconi-archive",
                   target: "_blank",
-                  style: { wordBreak: "break-all" },
                 },
                 {
                   term: "API",
@@ -186,64 +173,27 @@ const InformationPage = () => {
           ]}
         />
 
-        <Box as="dl">
-          <Stack width="fit-content">
-            <Stack direction="horizontal">
-              <Cell variant="small" as="dt">
-                Preferences
-              </Cell>
-
-              <Box as="dd" flex="1">
-                <Box as="dl" width="100%">
-                  <Stack direction="horizontal">
-                    <Cell variant="small" as="dt">
-                      Theme
-                    </Cell>
-
-                    <Box as="dd" flex="1">
-                      <Dropdown
-                        label={({
-                          open,
-                          ref,
-                          disabled,
-                          onMouseDown,
-                          onClick,
-                        }) => (
-                          <Button
-                            ref={ref}
-                            variant="small"
-                            disabled={disabled}
-                            onMouseDown={onMouseDown}
-                            onClick={onClick}
-                            type="button"
-                            width="100%"
-                          >
-                            {selectedLabel}
-                            <Caret ml={3} direction={open ? "up" : "down"} />
-                          </Button>
-                        )}
-                      >
-                        {({ handleClose }) =>
-                          THEME_OPTIONS.map((option) => (
-                            <PaneOption
-                              key={option.value}
-                              onClick={() => {
-                                setTheme(option.value);
-                                handleClose();
-                              }}
-                            >
-                              {option.label}
-                            </PaneOption>
-                          ))
-                        }
-                      </Dropdown>
-                    </Box>
-                  </Stack>
-                </Box>
-              </Box>
-            </Stack>
-          </Stack>
-        </Box>
+        <DefinitionList
+          definitions={[
+            {
+              term: "Preferences",
+              definition: [
+                {
+                  term: "Theme",
+                  definition: (
+                    <Select
+                      aria-label="Theme"
+                      size="small"
+                      options={THEME_OPTIONS}
+                      value={theme ?? "system"}
+                      onValueChange={setTheme}
+                    />
+                  ),
+                },
+              ],
+            },
+          ]}
+        />
       </Stack>
     </>
   );

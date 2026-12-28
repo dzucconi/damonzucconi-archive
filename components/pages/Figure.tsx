@@ -1,11 +1,5 @@
 import { gql } from "urql";
-import {
-  Box,
-  BoxProps,
-  Clickable,
-  PaneOption,
-  ResponsiveImage,
-} from "@auspices/eos/client";
+import { Image, PlainButton } from "@auspices/iris";
 import { FC } from "react";
 import { Figure_ImageFragment } from "../../generated/graphql";
 import { useHover } from "./useHover";
@@ -41,7 +35,7 @@ export const FIGURE_IMAGE_FRAGMENT = gql`
   }
 `;
 
-type FigureProps = BoxProps & {
+type FigureProps = {
   image: Figure_ImageFragment;
   zoomImages?: string[];
   zoomIndex?: number;
@@ -51,7 +45,6 @@ export const Figure: FC<FigureProps> = ({
   image,
   zoomImages,
   zoomIndex = 0,
-  ...rest
 }) => {
   const { zoomComponent, openZoom: handleClick } = useZoom({
     srcs: zoomImages,
@@ -71,47 +64,35 @@ export const Figure: FC<FigureProps> = ({
     <>
       {zoomComponent}
 
-      <Box
+      <div
+        className="image-frame"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        {...rest}
+        style={{ maxWidth: image.display.width }}
       >
-        <ResponsiveImage
-          indicator
-          placeholder={image.placeholder.urls.src}
-          srcs={[image.display.srcs._1x, image.display.srcs._2x]}
-          aspectWidth={image.display.width}
-          aspectHeight={image.display.height}
-          maxWidth={image.display.width}
-          maxHeight={image.display.height}
-          alt={image.title ?? image.description ?? ""}
+        <PlainButton
+          className="figure"
+          aria-label="Zoom image"
+          onClick={handleClick}
         >
-          <Clickable
-            onClick={handleClick}
-            position="absolute"
-            top={0}
-            left={0}
-            zIndex={1}
-            width="100%"
-            height="100%"
-            cursor="zoom-in"
+          <Image
+            indicator
+            placeholder={image.placeholder.urls.src}
+            src={image.display.srcs._1x}
+            srcSet={image.display.srcs._2x + " 2x"}
+            width={image.display.width}
+            height={image.display.height}
+            alt={image.title ?? image.description ?? ""}
           />
-
-          {!touch && mode !== "Resting" && (
-            <ContextMenu
-              position="absolute"
-              top={5}
-              right={5}
-              onOpen={handleOpen}
-              onClose={handleClose}
-            >
-              <PaneOption as="a" href={image.url} target="_blank">
-                Download image @{image.width}×{image.height}
-              </PaneOption>
-            </ContextMenu>
-          )}
-        </ResponsiveImage>
-      </Box>
+        </PlainButton>
+        {!touch && mode !== "Resting" && (
+          <ContextMenu
+            image={image}
+            onOpen={handleOpen}
+            onClose={handleClose}
+          />
+        )}
+      </div>
     </>
   );
 };

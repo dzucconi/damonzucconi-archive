@@ -1,9 +1,9 @@
-import { Button, ButtonProps } from "@auspices/eos/client";
+import { Button } from "@auspices/iris";
 import { useRouter } from "next/router";
-import { FC } from "react";
+import { type ComponentProps, FC } from "react";
 import { useHistory } from "../../lib/useHistory";
 
-type BackProps = ButtonProps & {
+type BackProps = ComponentProps<typeof Button> & {
   href?: string;
 };
 
@@ -22,7 +22,7 @@ export const Back: FC<BackProps> = ({ href = "/", ...rest }) => {
   };
 
   return (
-    <Button variant="small" onClick={handleClick} aria-label="Back" {...rest}>
+    <Button size="small" onClick={handleClick} aria-label="Back" {...rest}>
       ←
     </Button>
   );

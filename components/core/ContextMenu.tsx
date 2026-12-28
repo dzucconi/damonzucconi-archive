@@ -1,49 +1,41 @@
-import React from "react";
-import styled from "styled-components";
 import {
-  Box,
-  BoxProps,
-  Dropdown,
-  Ellipsis,
-  PaneOption,
-  paneShadowMixin,
-} from "@auspices/eos/client";
+  IconButton,
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+} from "@auspices/iris";
 
-export const Toggle = styled(PaneOption).attrs({
-  p: 3,
-  border: "1px solid",
-  borderColor: "background",
-  backgroundColor: "background",
-})`
-  display: block;
-  ${paneShadowMixin}
-`;
-
-export type ContextMenuProps = BoxProps & {
-  onOpen?(): void;
-  onClose?(): void;
+type ContextMenuProps = {
+  image: { url: string; width?: number | null; height?: number | null };
+  onOpen: () => void;
+  onClose: () => void;
 };
 
-export const ContextMenu: React.FC<ContextMenuProps> = ({
-  children,
-  onOpen,
-  onClose,
-  ...rest
-}) => {
+export function ContextMenu({ image, onOpen, onClose }: ContextMenuProps) {
   return (
-    <Box zIndex={1} {...rest}>
-      <Dropdown
-        onOpen={onOpen}
-        onClose={onClose}
-        placement="bottom-end"
-        label={
-          <Toggle>
-            <Ellipsis />
-          </Toggle>
-        }
-      >
-        {children}
-      </Dropdown>
-    </Box>
+    <Menu onOpenChange={(open) => (open ? onOpen() : onClose())}>
+      <MenuTrigger asChild>
+        <IconButton
+          className="image-actions"
+          variant="floating"
+          icon="more"
+          label="Image options"
+        />
+      </MenuTrigger>
+      <MenuContent align="end">
+        <MenuItem asChild>
+          <a href={image.url} target="_blank" rel="noreferrer">
+            Download image
+            {image.width && image.height ? (
+              <>
+                {" "}
+                @{image.width}×{image.height}
+              </>
+            ) : null}
+          </a>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
   );
-};
+}

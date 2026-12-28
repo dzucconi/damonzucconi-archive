@@ -1,7 +1,5 @@
-import { color } from "@auspices/eos/client";
 import { useRouter } from "next/router";
 import { FC, useEffect, useRef, useState } from "react";
-import styled from "styled-components";
 
 export const Loader: FC = () => {
   const router = useRouter();
@@ -49,8 +47,7 @@ export const Loader: FC = () => {
           if (value === null) return value;
           if (value >= 90) return value;
 
-          const step =
-            value < 30 ? 10 : value < 60 ? 6 : value < 80 ? 3 : 1.5;
+          const step = value < 30 ? 10 : value < 60 ? 6 : value < 80 ? 3 : 1.5;
 
           return Math.min(90, value + step);
         });
@@ -108,29 +105,13 @@ export const Loader: FC = () => {
     progressRef.current = progress;
   }, [progress]);
 
-  return <ProgressBar $progress={progress ?? 0} $visible={progress !== null} />;
+  return (
+    <div
+      className="route-progress"
+      style={{
+        transform: "scaleX(" + (progress ?? 0) / 100 + ")",
+        opacity: progress === null ? 0 : 1,
+      }}
+    />
+  );
 };
-
-const TRANSITION_DURATION = 220;
-
-export const ProgressBar = styled.div<{
-  $progress: number;
-  $visible: boolean;
-}>`
-  position: fixed;
-  top: 0px;
-  left: 0px;
-  width: 100%;
-  height: 3px;
-  transform: ${({ $progress }) =>
-    `scaleX(${Math.max(0, Math.min(100, $progress)) / 100})`};
-  transform-origin: left center;
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  transition:
-    transform ${TRANSITION_DURATION}ms ease-out,
-    opacity ${TRANSITION_DURATION / 2}ms ease-in;
-  will-change: transform, opacity;
-  pointer-events: none;
-  z-index: 100;
-  background-color: ${color("primary")};
-`;

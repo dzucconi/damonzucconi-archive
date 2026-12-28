@@ -2,7 +2,7 @@ import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { gql } from "urql";
-import styled, { createGlobalStyle } from "styled-components";
+import styles from "./label.module.css";
 import QRCode from "qrcode";
 import {
   ArtworkLabelQuery,
@@ -89,38 +89,44 @@ const ArtworkLabelPage = ({
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
-      <PrintStyles />
+      <style>{"@page {size:letter;margin:0}"}</style>
 
-      <Sheet $half={half}>
-        <Label>
-          <Qr>
-            <QrCode dangerouslySetInnerHTML={{ __html: qrCodeSvg }} />
-            <QrCode dangerouslySetInnerHTML={{ __html: tombstoneQrCodeSvg }} />
-          </Qr>
+      <div className={styles.sheet} data-half={half}>
+        <main className={styles.label}>
+          <aside className={styles.qr}>
+            <div
+              className={styles.qrCode}
+              dangerouslySetInnerHTML={{ __html: qrCodeSvg }}
+            />
+            <div
+              className={styles.qrCode}
+              dangerouslySetInnerHTML={{ __html: tombstoneQrCodeSvg }}
+            />
+          </aside>
 
-          <Artwork>
-            <Artist>Damon Zucconi</Artist>
-            <Title>{artwork.title}</Title>
-            <Year>{artwork.year}</Year>
+          <section className={styles.artwork}>
+            <div>Damon Zucconi</div>
+            <h1>{artwork.title}</h1>
+            <div>{artwork.year}</div>
 
             {details.length > 0 && (
-              <Details>
+              <div>
                 {details.map((detail) => (
-                  <Detail key={detail}>{detail}</Detail>
+                  <div key={detail}>{detail}</div>
                 ))}
-              </Details>
+              </div>
             )}
-          </Artwork>
+          </section>
 
-          <Signature>
-            <SignatureLine />
-            <LabelMeta>
-              <MetaUrl>{artworkUrl}</MetaUrl>
+          <section className={styles.signature}>
+            <div className={styles.signatureLine} />
+            <div className={styles.labelMeta}>
+              <div className={styles.metaUrl}>{artworkUrl}</div>
               <div>Generated {generatedAt}</div>
-            </LabelMeta>
-          </Signature>
-        </Label>
-      </Sheet>
+            </div>
+          </section>
+        </main>
+      </div>
     </>
   );
 };
@@ -192,111 +198,3 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   return { paths, fallback: "blocking" };
 };
-
-const Sheet = styled.div<{ $half: "top" | "bottom" }>`
-  box-sizing: border-box;
-  width: 8.5in;
-  min-height: 11in;
-  margin: 0 auto;
-  padding: ${({ $half }) => ($half === "bottom" ? "6in" : "0.5in")} 0.75in
-    0.5in;
-  background: white;
-
-  @media screen {
-    margin-top: 2rem;
-  }
-`;
-
-const Label = styled.main`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2rem;
-  box-sizing: border-box;
-  width: 7in;
-  min-height: 3.5in;
-  margin: 0 auto;
-  padding: 0.35in;
-  color: #000;
-  background: white;
-  border: 1px solid currentColor;
-  font-family: "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 12pt;
-  line-height: 1.25;
-  text-align: left;
-
-  @media print {
-    width: 7in;
-    min-height: 3.5in;
-    margin: 0 auto;
-    border: 0;
-    break-inside: avoid;
-    print-color-adjust: exact;
-  }
-`;
-
-const Artwork = styled.section`
-  align-self: start;
-`;
-
-const PrintStyles = createGlobalStyle`
-  @page {
-    size: letter;
-    margin: 0;
-  }
-
-  @media print {
-    html,
-    body {
-      margin: 0;
-    }
-  }
-`;
-
-const Title = styled.h1``;
-
-const Artist = styled.div``;
-
-const Year = styled.div``;
-
-const Details = styled.div``;
-
-const Detail = styled.div``;
-
-const Signature = styled.section`
-  align-self: start;
-  width: 100%;
-`;
-
-const SignatureLine = styled.div`
-  width: 66%;
-  height: 0.65in;
-  border-bottom: 1px solid currentColor;
-`;
-
-const Qr = styled.aside`
-  display: flex;
-  gap: 0.125in;
-  align-self: start;
-`;
-
-const QrCode = styled.div`
-  width: 1.5in;
-  height: 1.5in;
-
-  svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-`;
-
-const MetaUrl = styled.div`
-  overflow-wrap: anywhere;
-`;
-
-const LabelMeta = styled.div`
-  margin-top: 0.08in;
-  font-size: 7pt;
-`;

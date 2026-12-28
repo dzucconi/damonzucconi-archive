@@ -1,0 +1,102 @@
+.zoom {
+  inset: 0;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  background: var(--iris-primary);
+  color: var(--iris-background);
+}
+.viewer {
+  position: relative;
+  height: 100%;
+  margin: 0;
+}
+.viewer [data-visible] {
+  position: absolute;
+  z-index: 1;
+  transition:
+    opacity 250ms,
+    background-color 250ms;
+}
+.viewer [data-visible="false"]:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+.close,
+.slider,
+.count {
+  background: color-mix(in srgb, var(--iris-primary) 50%, transparent);
+}
+.close:is(:focus, :hover),
+.slider:hover {
+  background: var(--iris-primary);
+}
+.close,
+.left,
+.right {
+  padding: 0.75rem;
+  font-size: 1.5rem;
+}
+.close {
+  right: 20px;
+  top: 20px;
+}
+.count {
+  top: 20px;
+  left: 20px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.left,
+.right {
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  mix-blend-mode: difference;
+}
+.left {
+  left: 20px;
+}
+.right {
+  right: 20px;
+}
+.loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.slider {
+  display: flex;
+  align-items: center;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.5rem;
+  gap: 0.5rem;
+}
+.slider input {
+  appearance: none;
+  background: linear-gradient(currentColor, currentColor) center/100% 2px
+    no-repeat;
+  color: inherit;
+  cursor: pointer;
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+.slider input::-moz-range-thumb {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  border-radius: 50%;
+  border: 0;
+}

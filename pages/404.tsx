@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { gql } from "urql";
-import { Stack } from "@auspices/eos/client";
-import { Cell, DefinitionList } from "../components/core/DefinitionList";
+import { ButtonLink, Joined } from "@auspices/iris";
+import { DefinitionList } from "../components/core/DefinitionList";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Meta } from "../components/core/Meta";
 import {
@@ -148,17 +148,20 @@ const Error404Page = () => {
                 {
                   term: "Did you mean?",
                   definition: (
-                    <Stack>
+                    <Joined direction="vertical">
                       {suggestions.map((suggestion) => (
-                        <Cell
+                        <Link
                           key={suggestion.slug}
-                          as={Link}
                           href={suggestion.href}
+                          passHref
+                          legacyBehavior
                         >
-                          {suggestion.title}
-                        </Cell>
+                          <ButtonLink className="definition-link">
+                            {suggestion.title}
+                          </ButtonLink>
+                        </Link>
                       ))}
-                    </Stack>
+                    </Joined>
                   ),
                 },
               ]

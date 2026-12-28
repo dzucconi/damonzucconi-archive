@@ -1,4 +1,4 @@
-import { Box, Stack } from "@auspices/eos/client";
+import { Stack } from "@auspices/iris";
 import { gql } from "urql";
 import { useWebsitesQuery } from "../generated/graphql";
 import { prettifyUrl } from "../lib/prettifyUrl";
@@ -39,19 +39,17 @@ const WebsitesPage = () => {
     <>
       <Meta title="Only Websites" />
 
-      <Stack spacing={6}>
+      <Stack className="section">
         {links.map((link) => (
-          <Box
+          <a
+            className="external"
             key={link.url}
-            as="a"
             href={link.url}
             target="_blank"
-            color="external"
-            textAlign="center"
             style={{ wordBreak: "break-all" }}
           >
             {prettifyUrl(link.url)}
-          </Box>
+          </a>
         ))}
       </Stack>
 

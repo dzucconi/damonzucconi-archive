@@ -1,5 +1,6 @@
+import { Preview } from "./Preview";
 import { gql } from "urql";
-import { Box, File, PaneOption, ResponsiveImage } from "@auspices/eos/client";
+import { FileTile } from "@auspices/iris";
 import { FC } from "react";
 import { Thumbnail_ImageFragment } from "../../generated/graphql";
 import { useZoom } from "../core/useZoom";
@@ -59,50 +60,26 @@ export const Thumbnail: FC<ThumbnailProps> = ({
     <>
       {zoomComponent}
 
-      <Box
-        width="100%"
-        position="relative"
+      <div
+        className="image-frame"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
+        <FileTile
+          label={image.title ?? ""}
+          meta={image.description || `${image.width}×${image.height}`}
+          onClick={handleClick}
+        >
+          <Preview image={image} alt={image.title ?? ""} />
+        </FileTile>
         {!touch && mode !== "Resting" && (
           <ContextMenu
-            position="absolute"
-            top={3}
-            right={3}
-            zIndex={10}
+            image={image}
             onOpen={handleOpen}
             onClose={handleClose}
-          >
-            <PaneOption as="a" href={image.url} target="_blank">
-              Download image @{image.width}×{image.height}
-            </PaneOption>
-          </ContextMenu>
-        )}
-
-        <File
-          position="static"
-          name={image.title!}
-          meta={image.description! || `${image.width}×${image.height}`}
-          onClick={handleClick}
-          cursor="pointer"
-        >
-          <ResponsiveImage
-            placeholder={image.placeholder.urls.src}
-            srcs={[
-              image.thumb.srcs._1x,
-              image.thumb.srcs._2x,
-              image.thumb.srcs._3x,
-            ]}
-            aspectWidth={image.thumb.width}
-            aspectHeight={image.thumb.height}
-            maxWidth={image.thumb.width}
-            maxHeight={image.thumb.height}
-            alt={image.title ?? ""}
-            loading="lazy"
           />
-        </File>
-      </Box>
+        )}
+      </div>
     </>
   );
 };

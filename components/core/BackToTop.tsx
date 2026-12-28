@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Box, Button } from "@auspices/eos/client";
+import { Button } from "@auspices/iris";
 
 export const BackToTop = () => {
   const [mode, setMode] = useState<"Visible" | "Hidden">("Hidden");
@@ -25,7 +25,7 @@ export const BackToTop = () => {
       (entries) => {
         setMode(entries[0].isIntersecting ? "Hidden" : "Visible");
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
 
     observerRef.current.observe(sentinel);
@@ -43,22 +43,19 @@ export const BackToTop = () => {
 
   return (
     <>
-      <Box
-        position="fixed"
-        bottom={5}
-        right={5}
-        zIndex={100}
+      <div
+        className="back-top"
+        inert={mode === "Hidden"}
         style={{
-          transition: "opacity 250ms, transform 250ms",
           ...(mode === "Visible"
             ? { opacity: 1, transform: "translateY(0)" }
             : { opacity: 0, transform: "translateY(5px)" }),
         }}
       >
-        <Button variant="small" aria-label="Top" onClick={scrollToTop}>
+        <Button size="small" aria-label="Top" onClick={scrollToTop}>
           ↑
         </Button>
-      </Box>
+      </div>
     </>
   );
 };

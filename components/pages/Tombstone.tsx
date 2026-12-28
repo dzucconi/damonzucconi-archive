@@ -1,5 +1,5 @@
 import { gql } from "urql";
-import { StackProps } from "@auspices/eos/client";
+
 import React from "react";
 import { Tombstone_ArtworkFragment } from "../../generated/graphql";
 import { DefinitionList } from "../core/DefinitionList";
@@ -23,14 +23,14 @@ export const TOMBSTONE_ARTWORK_FRAGMENT = gql`
   }
 `;
 
-export type TombstoneProps = StackProps & {
+export type TombstoneProps = {
   artwork: Tombstone_ArtworkFragment;
 };
 
-export const Tombstone: React.FC<TombstoneProps> = ({ artwork, ...rest }) => {
+export const Tombstone: React.FC<TombstoneProps> = ({ artwork }) => {
   return (
     <DefinitionList
-      maxWidth={400}
+      className="tombstone"
       definitions={[
         { term: "Title", definition: artwork.title },
         { term: "Material", definition: artwork.material },
@@ -60,7 +60,6 @@ export const Tombstone: React.FC<TombstoneProps> = ({ artwork, ...rest }) => {
         { term: "Notes", definition: artwork.collector_byline },
         { term: "Gloss", definition: artwork.gloss },
       ]}
-      {...rest}
     />
   );
 };

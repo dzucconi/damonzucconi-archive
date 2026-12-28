@@ -1,4 +1,4 @@
-import { Stack, StackProps } from "@auspices/eos/client";
+import { Joined } from "@auspices/iris";
 import React, { useCallback, useMemo, useReducer } from "react";
 import { AudioPlayer } from "./AudioPlayer";
 
@@ -8,7 +8,7 @@ export type AudioTrack = {
   url: string;
 };
 
-type AudioPlayerListProps = StackProps & {
+type AudioPlayerListProps = {
   tracks: AudioTrack[];
 };
 
@@ -56,10 +56,7 @@ const listReducer = (state: ListState, action: ListAction): ListState => {
 
 export const isAudioUrl = (url: string) => AUDIO_URL_PATTERN.test(url);
 
-export const AudioPlayerList: React.FC<AudioPlayerListProps> = ({
-  tracks,
-  ...rest
-}) => {
+export const AudioPlayerList: React.FC<AudioPlayerListProps> = ({ tracks }) => {
   const audioTracks = useMemo(
     () => tracks.filter((track) => isAudioUrl(track.url)),
     [tracks],
@@ -95,7 +92,7 @@ export const AudioPlayerList: React.FC<AudioPlayerListProps> = ({
   }
 
   return (
-    <Stack direction="vertical" {...rest}>
+    <Joined direction="vertical">
       {audioTracks.map((track) => (
         <AudioPlayer
           key={track.id}
@@ -109,6 +106,6 @@ export const AudioPlayerList: React.FC<AudioPlayerListProps> = ({
           onEnded={playNextTrack}
         />
       ))}
-    </Stack>
+    </Joined>
   );
 };
