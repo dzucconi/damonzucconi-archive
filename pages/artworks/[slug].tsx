@@ -1,5 +1,7 @@
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
+import Link from "next/link";
+import { Disclosure } from "../../components/core/Disclosure";
 import { useRouter } from "next/router";
 import { Joined, Prose, Stack } from "@auspices/iris";
 import {
@@ -52,6 +54,13 @@ const ARTWORKS_SHOW_QUERY = gql`
       links(kind: DEFAULT, state: PUBLISHED) {
         title
         url
+      }
+      exhibitions(state: [SELECTED, PUBLISHED]) {
+        slug
+        title
+        venue
+        city
+        year
       }
       ...Resources_artwork
       embeds {
@@ -148,6 +157,21 @@ export const ArtworksShowPage = () => {
 
           <Resources artwork={artwork} />
         </Joined>
+
+        {artwork.exhibitions.length > 0 && (
+          <Disclosure
+            key={artwork.id}
+            label={`Exhibited in (${artwork.exhibitions.length})`}
+          >
+            <Stack gap="small" style={{ marginTop: "1rem" }}>
+              {artwork.exhibitions.map(({ slug, title, venue, city, year }) => (
+                <Link key={slug} href={`/exhibitions/${slug}`}>
+                  {[title, venue, city, year].filter(Boolean).join(", ")}
+                </Link>
+              ))}
+            </Stack>
+          </Disclosure>
+        )}
 
         {artwork.src && (
           <Stack className="section">

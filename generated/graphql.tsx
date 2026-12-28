@@ -1686,7 +1686,7 @@ export type ArtworksShowQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
+export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string, venue?: string | null, city?: string | null, year?: number | null }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, placeholder: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } }, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
 
 export type ArtworkSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1966,6 +1966,13 @@ export const ArtworksShowQueryDocument = gql`
     links(kind: DEFAULT, state: PUBLISHED) {
       title
       url
+    }
+    exhibitions(state: [SELECTED, PUBLISHED]) {
+      slug
+      title
+      venue
+      city
+      year
     }
     ...Resources_artwork
     embeds {
