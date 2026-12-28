@@ -1,7 +1,7 @@
-import { File, EmptyFrame, ResponsiveImage, Box } from "@auspices/eos/client";
+import { FileLink } from "@auspices/iris";
 import Link from "next/link";
 import { FC } from "react";
-import styled from "styled-components";
+import { Preview } from "./Preview";
 import { gql } from "urql";
 import type {
   ThumbnailArtwork_ArtworkFragment,
@@ -56,66 +56,21 @@ export const ThumbnailArtwork: FC<ThumbnailArtworkProps> = ({
     <Link
       key={artwork.id}
       href={`/artworks/${artwork.slug}`}
-      aria-label={`${artwork.title}; ${artwork.material} (${artwork.year})`}
       passHref
       legacyBehavior
     >
-      <File
-        name={artwork.title}
-        meta={`${artwork.year}`}
-        // @ts-ignore
-        as="a"
-        position="relative"
+      <FileLink
+        aria-label={`${artwork.title}; ${artwork.material} (${artwork.year})`}
+        label={artwork.title}
+        meta={artwork.year}
       >
         {price && (
-          <Box
-            position="absolute"
-            top={20}
-            left={20}
-            zIndex={2}
-            fontSize={0}
-            color="primary"
-            bg="accent"
-            px={2}
-            py={1}
-            borderRadius={2}
-          >
-            {price.was && (
-              <Strikethrough>{price.was}</Strikethrough>
-            )}{" "}
-            {price.amount}
-          </Box>
+          <span className="price">
+            {price.was && <s>{price.was}</s>} {price.amount}
+          </span>
         )}
-
-        {image ? (
-          <ResponsiveImage
-            placeholder={image.placeholder.urls.src}
-            srcs={[
-              image.resized.urls._1x,
-              image.resized.urls._2x,
-              image.resized.urls._3x,
-            ]}
-            aspectWidth={image.resized.width}
-            aspectHeight={image.resized.height}
-            maxWidth={image.resized.width}
-            maxHeight={image.resized.height}
-            alt={artwork.title}
-            loading="lazy"
-          />
-        ) : (
-          <EmptyFrame
-            width="100%"
-            height="100%"
-            color="hint"
-            border="1px solid"
-            borderColor="hint"
-          />
-        )}
-      </File>
+        <Preview image={image} alt={artwork.title} />
+      </FileLink>
     </Link>
   );
 };
-
-const Strikethrough = styled.span`
-  text-decoration: line-through;
-`;

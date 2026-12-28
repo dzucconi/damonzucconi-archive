@@ -1,4 +1,4 @@
-import { Grid, Stack } from "@auspices/eos/client";
+import { ArchiveGrid } from "../../components/core/Page";
 import { State, useTagsIndexQuery } from "../../generated/graphql";
 import { NavigationLayout } from "../../components/layouts/NavigationLayout";
 import { Loading } from "../../components/core/Loading";
@@ -36,17 +36,15 @@ const TagsIndexPage = () => {
     <>
       <Meta title="Damon Zucconi" />
 
-      <Stack spacing={6}>
-        <Grid cellSize={["9rem", "10rem", "14rem"]}>
-          {tags.map((tag) => {
-            return (
-              <Link key={tag.id} href={`/tags/${tag.slug}`}>
-                {tag.title}
-              </Link>
-            );
-          })}
-        </Grid>
-      </Stack>
+      <ArchiveGrid>
+        {tags.map((tag) => {
+          return (
+            <Link key={tag.id} href={`/tags/${tag.slug}`}>
+              {tag.title}
+            </Link>
+          );
+        })}
+      </ArchiveGrid>
     </>
   );
 };

@@ -1,0 +1,483 @@
+@layer iris.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: var(--iris-background);
+    color: var(--iris-primary);
+    font: 400 1rem/1.33 var(--iris-font);
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font: inherit;
+  }
+  ul,
+  ol {
+    list-style: none;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+:root {
+  --iris-secondary: #7a7a7a;
+  --external: #0000d9;
+}
+[data-iris-theme="dark"] {
+  --iris-secondary: #a0a0a0;
+  --external: #1c8bf2;
+}
+/* Page layout and navigation */
+.page {
+  padding: 0.75rem;
+  margin-bottom: 4rem;
+}
+@media (min-width: 30em) {
+  .page {
+    padding: 1.5rem;
+  }
+}
+.fit {
+  width: fit-content;
+  max-width: 100%;
+}
+.section {
+  gap: 1.5rem;
+}
+.sections {
+  gap: 4rem;
+}
+.archive-grid {
+  --tile: 9rem;
+  align-items: start;
+}
+@media (min-width: 30em) {
+  .archive-grid {
+    --tile: 10rem;
+  }
+}
+@media (min-width: 48em) {
+  .archive-grid {
+    --tile: 14rem;
+  }
+}
+.navigation {
+  width: 100%;
+}
+@media (min-width: 48em) {
+  .navigation {
+    width: fit-content;
+  }
+}
+.iris-input::placeholder {
+  color: #757575;
+}
+.search {
+  position: relative;
+}
+.search-results {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  z-index: 10;
+}
+.search-results a {
+  justify-content: start;
+  text-align: left;
+}
+.search-results [aria-current] {
+  background: var(--iris-hint);
+}
+.navigation [aria-current="page"] {
+  box-shadow: none;
+}
+.back-top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 100;
+  transition:
+    opacity 250ms,
+    transform 250ms;
+}
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  transition:
+    transform 220ms ease-out,
+    opacity 110ms ease-in;
+  pointer-events: none;
+  z-index: 100;
+  background: var(--iris-primary);
+}
+
+/* Artwork and exhibition details */
+.definitions {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.definitions.nested {
+  width: 100%;
+}
+.tombstone {
+  width: 100%;
+  max-width: 400px;
+}
+.definition-value,
+.cv-entry {
+  flex: 1;
+}
+.definition-link {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+}
+.cv-label {
+  min-width: min-content;
+}
+.cv-entry {
+  display: block;
+}
+.external {
+  color: var(--external);
+  text-align: center;
+}
+.work-link,
+.description {
+  font-size: 1.125rem;
+  line-height: 1.33;
+}
+.description {
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 48em) {
+  .description {
+    max-width: 75%;
+  }
+}
+@media (min-width: 62em) {
+  .description {
+    max-width: 60%;
+  }
+}
+.embed :is(iframe, img, audio, video) {
+  display: block;
+  max-width: 100%;
+  margin: auto;
+}
+.open-work {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 0.5rem;
+  color: var(--iris-secondary);
+  font-size: 0.75rem;
+}
+.url-bar {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--iris-hint);
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: var(--iris-size);
+  transition: background 250ms;
+}
+.url-bar div {
+  white-space: nowrap;
+}
+.url-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--iris-hint),
+    transparent 1.5rem,
+    transparent calc(100% - 1.5rem),
+    var(--iris-hint)
+  );
+  transition: opacity 250ms;
+}
+.url-bar:hover {
+  background: color-mix(in srgb, var(--iris-tertiary), var(--iris-hint));
+}
+.url-bar:hover::after {
+  opacity: 0;
+}
+
+/* Preserve the archive's caption rhythm, including untitled photographs. */
+.archive-grid .iris-file-caption {
+  padding-block: 1px;
+}
+.archive-grid .iris-file-caption:has(:empty) {
+  display: none;
+}
+.archive-grid .iris-file-caption:has(:empty) + .iris-meta {
+  margin-top: 2px;
+}
+.archive-grid .iris-file-preview > .iris-image {
+  height: auto;
+  max-height: 100%;
+}
+.archive-grid .iris-file {
+  position: relative;
+}
+.price {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  background: var(--iris-accent);
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+.missing-image {
+  color: var(--iris-hint);
+  border: 1px solid;
+}
+.image-frame {
+  position: relative;
+  width: 100%;
+}
+.image-frame img {
+  -webkit-touch-callout: none;
+}
+.image-actions {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+}
+.image-frame:focus-within .image-actions,
+.image-actions[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .image-frame:hover .image-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.figure {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.figure + .image-actions {
+  top: 1rem;
+  right: 1rem;
+}
+
+/* Index and resource tables */
+.iris-tag {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  padding-inline: 0.5rem;
+}
+.resource-table td:first-child {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 48em) {
+  .resource-details {
+    min-width: min-content;
+    overflow-wrap: break-word;
+  }
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: -1px;
+  overflow: auto;
+}
+.artwork-table {
+  min-width: 72rem;
+  white-space: nowrap;
+}
+.artwork-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--iris-background);
+  outline: 1px solid var(--iris-border);
+  outline-offset: -1px;
+}
+.resource-table {
+  overflow: auto;
+}
+.secondary,
+.section-label {
+  color: var(--iris-secondary);
+}
+.section-label {
+  font-size: 0.75rem;
+}
+.resource-description {
+  font-size: 0.875rem;
+  margin: 0;
+}
+@media (max-width: 29.999em) {
+  .wide-only {
+    display: none;
+  }
+}
+@media (min-width: 30em) {
+  .resource-details {
+    max-width: 75%;
+  }
+}
+@media (min-width: 62em) {
+  .resource-details {
+    max-width: 50%;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+/* Biography generator */
+.bio-text i {
+  font-style: normal;
+}
+.bio-controls .iris-cell svg,
+.definition-value .iris-cell svg {
+  width: 0.5rem;
+  height: 0.5rem;
+  stroke-width: 2px;
+}
+.bio-controls {
+  width: min(100%, 22rem);
+}
+.bio-controls .iris-cell:first-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.bio-options,
+.bio-options > button,
+.bio-controls > .iris-joined > button {
+  flex: 1 1 auto;
+}
+.bio-options > button {
+  white-space: nowrap;
+}
+.group-picker {
+  width: min(95vw, 75ch);
+  max-height: 85vh;
+}
+.group-list {
+  min-height: 0;
+  overflow-y: auto;
+  flex-shrink: 1;
+}
+.bio-text {
+  text-wrap: pretty;
+}
+@media (min-width: 30em) {
+  .bio-text {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 48em) {
+  .bio-text {
+    font-size: 1.5rem;
+  }
+}
+.reroll {
+  cursor: pointer;
+}
+.reroll:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.audio-player {
+  width: 100%;
+  margin-inline: auto;
+}
+.audio-player canvas {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border: 1px solid var(--iris-border);
+}
+@media (min-width: 48em) {
+  .audio-player {
+    width: 75%;
+  }
+}
+@media (min-width: 62em) {
+  .audio-player {
+    width: 50%;
+  }
+}
+
+.links-menu a {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.disclosure .archive-grid {
+  margin-top: 1rem;
+}
+.disclosure summary {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.125rem;
+}
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure summary svg {
+  width: 0.5rem;
+  height: 0.5rem;
+  transition: transform 250ms;
+}
+.disclosure[open] summary svg {
+  transform: rotate(90deg);
+}

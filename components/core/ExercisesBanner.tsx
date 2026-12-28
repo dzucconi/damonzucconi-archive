@@ -1,4 +1,4 @@
-import { Banner, Clickable } from "@auspices/eos/client";
+import { Banner, PlainButton } from "@auspices/iris";
 import { FC, useEffect, useState } from "react";
 import { randomTriplet } from "../../lib/exercises";
 
@@ -10,23 +10,19 @@ export const ExercisesBanner: FC = () => {
   }, []);
 
   return (
-    <Banner bg="external">
-      {(
-        <>
-          {text}{" "}
-          <Clickable
-            textDecoration="underline"
-            cursor="pointer"
-            fontSize={1}
-            color="currentColor"
-            onClick={() => {
-              setText(randomTriplet());
-            }}
-          >
-            OK?
-          </Clickable>
-        </>
-      ) || <>&nbsp;</>}
+    <Banner
+      dismissible={false}
+      style={{ background: "var(--external)", color: "var(--iris-background)" }}
+    >
+      {text}{" "}
+      <PlainButton
+        style={{ textDecoration: "underline", fontSize: ".875rem" }}
+        onClick={() => {
+          setText(randomTriplet());
+        }}
+      >
+        OK?
+      </PlainButton>
     </Banner>
   );
 };

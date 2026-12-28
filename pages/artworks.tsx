@@ -1,4 +1,4 @@
-import { Grid, Stack } from "@auspices/eos/client";
+import { ArchiveGrid } from "../components/core/Page";
 import { State, useArtworksIndexQuery } from "../generated/graphql";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
@@ -27,13 +27,11 @@ const ArtworksArtworksPage = () => {
     <>
       <Meta title="Damon Zucconi" />
 
-      <Stack spacing={6}>
-        <Grid cellSize={["9rem", "10rem", "14rem"]}>
-          {artworks.map((artwork) => {
-            return <ThumbnailArtwork key={artwork.id} artwork={artwork} />;
-          })}
-        </Grid>
-      </Stack>
+      <ArchiveGrid>
+        {artworks.map((artwork) => {
+          return <ThumbnailArtwork key={artwork.id} artwork={artwork} />;
+        })}
+      </ArchiveGrid>
 
       <BackToTop />
     </>

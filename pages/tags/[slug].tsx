@@ -1,6 +1,7 @@
+import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
 import { useRouter } from "next/router";
-import { Box, Stack, HTML, Grid } from "@auspices/eos/client";
+import { Joined, Prose, Stack } from "@auspices/iris";
 import { TagSlugsQuery, useTagShowQuery } from "../../generated/graphql";
 import { PageLayout } from "../../components/layouts/PageLayout";
 import { Loading } from "../../components/core/Loading";
@@ -59,38 +60,31 @@ export const TagShowPage = () => {
     <>
       <Meta title={`${tag.title}`} />
 
-      <Stack direction="vertical" spacing={8}>
-        <Stack width="fit-content">
+      <Stack className="sections">
+        <Joined direction="vertical" className="fit">
           <DefinitionList
             definitions={[{ term: "Title", definition: tag.title }]}
           />
-        </Stack>
+        </Joined>
 
         {tag.description && (
-          <Box>
-            <HTML
-              mx="auto"
-              lineHeight={2}
-              fontSize={3}
-              maxWidth={["100%", "100%", "75%", "60%"]}
-              html={tag.description}
-            />
-          </Box>
+          <Prose
+            className="description"
+            dangerouslySetInnerHTML={{ __html: tag.description }}
+          />
         )}
 
-        <Stack spacing={6}>
-          <Grid cellSize={["9rem", "10rem", "14rem"]}>
-            {entries.map(({artwork, price}) => {
-              return (
-                <ThumbnailArtwork
-                  key={artwork.id}
-                  artwork={artwork}
-                  price={tag.display_prices ? price : null}
-                />
-              );
-            })}
-          </Grid>
-        </Stack>
+        <ArchiveGrid>
+          {entries.map(({ artwork, price }) => {
+            return (
+              <ThumbnailArtwork
+                key={artwork.id}
+                artwork={artwork}
+                price={tag.display_prices ? price : null}
+              />
+            );
+          })}
+        </ArchiveGrid>
       </Stack>
     </>
   );

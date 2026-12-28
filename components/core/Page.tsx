@@ -1,23 +1,20 @@
-import styled from "styled-components";
-import { Box } from "@auspices/eos/client";
+import { Grid } from "@auspices/iris";
+import type { ReactNode } from "react";
 
-export const Page = styled(Box).attrs({
-  p: [4, 6],
-  mb: 8,
-})`
-  box-sizing: content-box;
+export function Page({ children }: { children: ReactNode }) {
+  return <main className="page">{children}</main>;
+}
 
-  > * {
-    box-sizing: border-box;
-  }
-`;
-
-export const Bleed = styled(Box)`
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  max-width: 100vw;
-  width: 100vw;
-`;
+export function ArchiveGrid({ children }: { children: ReactNode }) {
+  return (
+    <Grid
+      className="archive-grid"
+      style={{
+        gridTemplateColumns:
+          "repeat(auto-fill,minmax(min(100%,var(--tile)),1fr))",
+      }}
+    >
+      {children}
+    </Grid>
+  );
+}

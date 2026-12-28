@@ -1,12 +1,11 @@
 import {
-  Box,
-  Caret,
-  Clickable,
-  color,
-  Modal,
-  Plus,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Icon,
+  PlainButton,
   Spinner,
-} from "@auspices/eos/client";
+} from "@auspices/iris";
 import {
   FC,
   useCallback,
@@ -17,7 +16,7 @@ import {
   useState,
 } from "react";
 import OpenSeadragon from "openseadragon";
-import styled, { css } from "styled-components";
+import styles from "./Zoom.module.css";
 import { ZoomSlider } from "./ZoomSlider";
 
 const ZOOM_PER_CLICK = 1.4;
@@ -62,7 +61,9 @@ const zoomControlsReducer = (
 ): ZoomControlsState => {
   switch (action.type) {
     case "ACTIVATE_CONTROLS":
-      return state.controlsVisible ? state : { ...state, controlsVisible: true };
+      return state.controlsVisible
+        ? state
+        : { ...state, controlsVisible: true };
     case "CLAMP_INDEX": {
       const index = clamp(state.index, 0, action.maxIndex);
       return index === state.index ? state : { ...state, index };
@@ -250,7 +251,21 @@ const INITIAL_VIEWER_STATE: ZoomViewerState = {
   value: 0,
 };
 
-export const Zoom: FC<ZoomProps> = ({
+export const Zoom = (props: ZoomProps) => (
+  <Dialog
+    open
+    onOpenChange={(open) => {
+      if (!open) props.onClose();
+    }}
+  >
+    <DialogContent className={styles.zoom} aria-describedby={undefined}>
+      <DialogTitle className="sr-only">Image viewer</DialogTitle>
+      <ZoomViewer {...props} />
+    </DialogContent>
+  </Dialog>
+);
+
+const ZoomViewer: FC<ZoomProps> = ({
   onClose,
   src,
   srcs,
@@ -309,6 +324,7 @@ export const Zoom: FC<ZoomProps> = ({
     if (!hasMultipleImages) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement) return;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         activateControls();
@@ -412,181 +428,91 @@ export const Zoom: FC<ZoomProps> = ({
   }
 
   return (
-    <Modal onClose={onClose} zIndex={100}>
-      <Box
-        width="100vw"
-        height="100vh"
-        position="relative"
-        bg="primary"
-        style={{ cursor: showControls ? "auto" : "none" }}
-        onMouseMove={activateControls}
-        onMouseEnter={activateControls}
-        onMouseLeave={deactivateControls}
-        onTouchStart={activateControls}
+    <div
+      className={styles.viewer}
+      style={{ cursor: showControls ? "auto" : "none" }}
+      onMouseMove={activateControls}
+      onMouseEnter={activateControls}
+      onMouseLeave={deactivateControls}
+      onTouchStart={activateControls}
+    >
+      <div
+        ref={viewerElRef}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+        }}
+      />
+
+      <PlainButton
+        aria-label="Close image"
+        className={styles.close}
+        data-visible={showControls}
+        onClick={onClose}
+        onMouseEnter={handleControlMouseEnter}
+        onMouseLeave={handleControlMouseLeave}
       >
-        <div
-          ref={viewerElRef}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-          }}
-        />
+        <Icon name="close" />
+      </PlainButton>
+      {hasMultipleImages && (
+        <div className={styles.count} data-visible={showControls}>
+          {index + 1} / {sources.length}
+        </div>
+      )}
 
-        <Close
-          $visible={showControls}
-          position="absolute"
-          top={20}
-          right={20}
-          zIndex={1}
-          p={4}
-          onClick={onClose}
-          onMouseEnter={handleControlMouseEnter}
-          onMouseLeave={handleControlMouseLeave}
-        >
-          <Plus
-            size={6}
-            color="background"
-            style={{ transform: "rotate(45deg)" }}
-          />
-        </Close>
-
-        {hasMultipleImages && (
-          <ImageCount
-            $visible={showControls}
-            position="absolute"
-            top={20}
-            left={20}
-            zIndex={1}
-            px={3}
-            py={2}
-            fontSize={0}
-            lineHeight={1}
-            color="background"
+      {hasMultipleImages && (
+        <>
+          <PlainButton
+            className={styles.left}
+            aria-label="Previous image"
+            onClick={() => {
+              activateControls();
+              showPrevious();
+            }}
+            data-visible={showNavigation}
           >
-            {index + 1} / {sources.length}
-          </ImageCount>
-        )}
+            <Icon name="left" />
+          </PlainButton>
 
-        {hasMultipleImages && (
-          <>
-            <Navigate
-              aria-label="Previous image"
-              position="absolute"
-              top="50%"
-              left={20}
-              p={4}
-              onClick={() => {
-                activateControls();
-                showPrevious();
-              }}
-              $visible={showNavigation}
-            >
-              <Caret direction="left" size={6} />
-            </Navigate>
+          <PlainButton
+            className={styles.right}
+            aria-label="Next image"
+            onClick={() => {
+              activateControls();
+              showNext();
+            }}
+            data-visible={showNavigation}
+          >
+            <Icon name="right" />
+          </PlainButton>
+        </>
+      )}
 
-            <Navigate
-              aria-label="Next image"
-              position="absolute"
-              top="50%"
-              right={20}
-              p={4}
-              onClick={() => {
-                activateControls();
-                showNext();
-              }}
-              $visible={showNavigation}
-            >
-              <Caret direction="right" size={6} />
-            </Navigate>
-          </>
-        )}
-
-        {!viewerState.loaded && (
-          <Spinner
-            position="absolute"
-            top="50%"
-            left="50%"
-            color="background"
-            // TODO: Fix typing
-            // @ts-ignore
-            style={{ transform: "translate(-50%, -50%)" }}
-          />
-        )}
-
-        <SliderControls
-          $visible={showControls}
-          display="flex"
-          position="absolute"
-          bottom={20}
-          left="50%"
-          style={{ transform: "translateX(-50%)" }}
-          zIndex={1}
-          onMouseEnter={handleControlMouseEnter}
-          onMouseLeave={handleControlMouseLeave}
-        >
-          <ZoomSlider
-            onChange={handleSliderChanged}
-            onZoomInClicked={handleZoomInClicked}
-            onZoomOutClicked={handleZoomOutClicked}
-            min={viewerState.min}
-            max={viewerState.max}
-            value={viewerState.value}
-            step={0.001}
-          />
-        </SliderControls>
-      </Box>
-    </Modal>
+      {!viewerState.loaded && (
+        <div className={styles.loading}>
+          <Spinner />
+        </div>
+      )}
+      <div
+        className={styles.slider}
+        data-visible={showControls}
+        onMouseEnter={handleControlMouseEnter}
+        onMouseLeave={handleControlMouseLeave}
+      >
+        <ZoomSlider
+          onChange={handleSliderChanged}
+          onZoomInClicked={handleZoomInClicked}
+          onZoomOutClicked={handleZoomOutClicked}
+          min={viewerState.min}
+          max={viewerState.max}
+          value={viewerState.value}
+          step={0.001}
+        />
+      </div>
+    </div>
   );
 };
 
 export default Zoom;
-
-const sharedControlVisibilityStyles = css<{ $visible: boolean }>`
-  transition:
-    opacity 250ms,
-    background-color 250ms;
-  opacity: ${(props) => (props.$visible ? 1 : 0)};
-  pointer-events: ${(props) => (props.$visible ? "auto" : "none")};
-`;
-
-const Close = styled(Clickable)<{ $visible: boolean }>`
-  cursor: pointer;
-  ${sharedControlVisibilityStyles}
-  background-color: ${color("primary", 0.5)};
-
-  &:hover {
-    background-color: ${color("primary")};
-  }
-
-  &:focus {
-    outline: none;
-    background-color: ${color("primary")};
-  }
-`;
-
-const Navigate = styled(Clickable)<{ $visible: boolean }>`
-  cursor: ${(props) => (props.$visible ? "pointer" : "none")};
-  z-index: 1;
-  transform: translateY(-50%);
-  ${sharedControlVisibilityStyles}
-  pointer-events: auto;
-  background-color: transparent;
-  color: #fff;
-  mix-blend-mode: difference;
-
-  &:hover {
-    background-color: transparent;
-  }
-`;
-
-const SliderControls = styled(Box)<{ $visible: boolean }>`
-  ${sharedControlVisibilityStyles}
-`;
-
-const ImageCount = styled(Box)<{ $visible: boolean }>`
-  ${sharedControlVisibilityStyles}
-  pointer-events: none;
-  background-color: ${color("primary", 0.5)};
-`;

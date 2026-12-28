@@ -1,6 +1,5 @@
-import { Box, Stack } from "@auspices/eos/client";
+import { Stack } from "@auspices/iris";
 import { gql } from "urql";
-import { prettifyUrl } from "../lib/prettifyUrl";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
 import { Meta } from "../components/core/Meta";
@@ -34,20 +33,17 @@ const GlossesPage = () => {
     <>
       <Meta title="Glosses" />
 
-      <Stack spacing={6}>
+      <Stack className="section">
         {artworks.map((artwork) => (
-          <Box
+          <a
+            className="external"
             key={artwork.slug}
-            as="a"
             href={`/artworks/${artwork.slug}`}
             target="_blank"
-            color="external"
-            textAlign="center"
-            // @ts-ignore
             style={{ textWrap: "balance" }}
           >
             {artwork.gloss}
-          </Box>
+          </a>
         ))}
       </Stack>
     </>

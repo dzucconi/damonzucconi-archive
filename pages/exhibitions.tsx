@@ -1,3 +1,5 @@
+import { Preview } from "../components/pages/Preview";
+import { ArchiveGrid } from "../components/core/Page";
 import { gql } from "urql";
 import { useMemo } from "react";
 import { useRouter } from "next/router";
@@ -7,13 +9,7 @@ import {
   State,
   useExhibitionsIndexQuery,
 } from "../generated/graphql";
-import {
-  EmptyFrame,
-  File,
-  Grid,
-  ResponsiveImage,
-  Stack,
-} from "@auspices/eos/client";
+import { FileLink } from "@auspices/iris";
 import Link from "next/link";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
@@ -45,8 +41,7 @@ const parseExhibitionFilters = (query: ParsedUrlQuery) => {
   const parsedKind = KIND_VALUES.has(kind)
     ? (kind as ExhibitionKind)
     : undefined;
-  const hasFilterParams =
-    query.state !== undefined || query.kind !== undefined;
+  const hasFilterParams = query.state !== undefined || query.kind !== undefined;
 
   if (!hasFilterParams) {
     return { state: DEFAULT_STATE, kind: DEFAULT_KIND };
@@ -114,57 +109,28 @@ const ExhibitionsIndexPage = () => {
     <>
       <Meta title="Exhibitions" />
 
-      <Stack spacing={6}>
-        <Grid cellSize={["9rem", "10rem", "14rem"]}>
-          {exhibitions.map((exhibition) => {
-            const [image] = exhibition.images;
+      <ArchiveGrid>
+        {exhibitions.map((exhibition) => {
+          const [image] = exhibition.images;
 
-            return (
-              <Link
-                key={exhibition.id}
-                href={`/exhibitions/${exhibition.slug}`}
+          return (
+            <Link
+              key={exhibition.id}
+              href={`/exhibitions/${exhibition.slug}`}
+              passHref
+              legacyBehavior
+            >
+              <FileLink
                 aria-label={`${exhibition.title}, ${exhibition.city}; (${exhibition.year})`}
-                passHref
-                legacyBehavior
+                label={[exhibition.title, exhibition.city].join(", ")}
+                meta={exhibition.year}
               >
-                <File
-                  name={[exhibition.title, exhibition.city].join(", ")}
-                  meta={`${exhibition.year}`}
-                  selected
-                  // @ts-ignore
-                  as="a"
-                >
-                  {image ? (
-                    <ResponsiveImage
-                      placeholder={image.placeholder.urls.src}
-                      srcs={[
-                        image.resized.urls._1x,
-                        image.resized.urls._2x,
-                        image.resized.urls._3x,
-                      ]}
-                      aspectWidth={image.resized.width}
-                      aspectHeight={image.resized.height}
-                      maxWidth={image.resized.width}
-                      maxHeight={image.resized.height}
-                      // TODO: Should be non-nullable
-                      alt={exhibition.title!}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <EmptyFrame
-                      width="100%"
-                      height="100%"
-                      color="hint"
-                      border="1px solid"
-                      borderColor="hint"
-                    />
-                  )}
-                </File>
-              </Link>
-            );
-          })}
-        </Grid>
-      </Stack>
+                <Preview image={image} alt={exhibition.title ?? ""} />
+              </FileLink>
+            </Link>
+          );
+        })}
+      </ArchiveGrid>
     </>
   );
 };

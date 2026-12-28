@@ -1,10 +1,13 @@
 import { gql } from "urql";
 import Link from "next/link";
-import { Box, Cell, ClearableInput, Stack } from "@auspices/eos/client";
+import {
+  ClearableInput,
+  Joined,
+  Table,
+  TableButton,
+  TableLink,
+} from "@auspices/iris";
 import { useState } from "react";
-import styled from "styled-components";
-import { themeGet } from "@styled-system/theme-get";
-import { Table } from "../components/core/Table";
 import {
   ArtworksTableQuery,
   useArtworksTableQuery,
@@ -12,7 +15,6 @@ import {
 import { Back } from "../components/core/Back";
 import { Loading } from "../components/core/Loading";
 import { Meta } from "../components/core/Meta";
-import { Page } from "../components/core/Page";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 
 const ARTWORKS_TABLE_QUERY = gql`
@@ -111,65 +113,6 @@ const artworkMatchesFilter = (artwork: Artwork, filter: string) => {
   );
 };
 
-const SheetPage = styled(Page)`
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  margin-bottom: 0;
-  padding: 0;
-  overflow: hidden;
-`;
-
-const SheetToolbar = styled(Stack)`
-  flex: none;
-`;
-
-const TableScroller = styled(Box)`
-  flex: 1;
-  min-height: 0;
-  margin-top: -1px;
-  max-width: 100%;
-  overflow: auto;
-`;
-
-const CompactTable = styled(Table)`
-  min-width: 72rem;
-
-  thead th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: ${themeGet("colors.background")};
-    outline: 1px solid ${themeGet("primary")};
-    outline-offset: -1px;
-  }
-
-  td,
-  th {
-    white-space: nowrap;
-  }
-`;
-
-const SortButton = styled.button`
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: -1px;
-  }
-`;
-
 const ArtworksTablePage = () => {
   const [{ fetching, error, data }] = useArtworksTableQuery();
   const [sort, setSort] = useState<{
@@ -207,24 +150,22 @@ const ArtworksTablePage = () => {
   };
 
   return (
-    <SheetPage>
+    <main className="sheet">
       <Meta title="Damon Zucconi" />
 
-      <SheetToolbar direction="horizontal">
-        <Back variant="default" />
+      <Joined>
+        <Back size="large" />
 
         <ClearableInput
-          variant="default"
-          flex={1}
-          minWidth={0}
-          onChange={setFilter}
+          value={filter}
+          onValueChange={setFilter}
           placeholder="Filter artworks"
           aria-label="Filter artworks"
         />
-      </SheetToolbar>
+      </Joined>
 
-      <TableScroller tabIndex={0} aria-label="Artwork table">
-        <CompactTable position="relative">
+      <div className="table-scroll" tabIndex={0} aria-label="Artwork table">
+        <Table size="small" className="artwork-table">
           <thead>
             <tr>
               {columns.map((column) => {
@@ -236,29 +177,22 @@ const ArtworksTablePage = () => {
 
                 return (
                   <th
+                    style={{ textAlign: column.align }}
                     key={column.key}
                     aria-sort={isActive ? sort.direction : "none"}
                   >
-                    <SortButton
+                    <TableButton
                       type="button"
                       onClick={() => handleSort(column.key)}
                       aria-label={`Sort by ${column.label} ${nextDirection}`}
                     >
-                      <Cell
-                        as="span"
-                        variant="small"
-                        borderWidth={0}
-                        display="block"
-                        textAlign={column.align}
-                      >
-                        {column.label}
-                        {isActive && (
-                          <span aria-hidden="true">
-                            {sort.direction === "ascending" ? " ↑" : " ↓"}
-                          </span>
-                        )}
-                      </Cell>
-                    </SortButton>
+                      {column.label}
+                      {isActive && (
+                        <span aria-hidden="true">
+                          {sort.direction === "ascending" ? " ↑" : " ↓"}
+                        </span>
+                      )}
+                    </TableButton>
                   </th>
                 );
               })}
@@ -273,51 +207,31 @@ const ArtworksTablePage = () => {
                     <Link
                       key={artwork.id}
                       href={`/artworks/${artwork.slug}`}
-                      aria-label={`${artwork.title}; ${artwork.material} (${artwork.year})`}
                       passHref
                       legacyBehavior
                     >
-                      <Cell
-                        as="a"
-                        variant="small"
-                        borderWidth={0}
-                        display="block"
+                      <TableLink
+                        aria-label={`${artwork.title}; ${artwork.material} (${artwork.year})`}
                       >
                         {artwork.title}
-                      </Cell>
+                      </TableLink>
                     </Link>
                   </td>
 
-                  <td>
-                    <Cell variant="small" borderWidth={0}>
-                      {artwork.material ?? "—"}
-                    </Cell>
-                  </td>
+                  <td>{artwork.material ?? "—"}</td>
 
-                  <td>
-                    <Cell variant="small" borderWidth={0} textAlign="center">
-                      {artwork.year}
-                    </Cell>
-                  </td>
+                  <td style={{ textAlign: "center" }}>{artwork.year}</td>
 
-                  <td>
-                    <Cell variant="small" borderWidth={0}>
-                      {dimensionsToString(artwork) ?? "—"}
-                    </Cell>
-                  </td>
+                  <td>{dimensionsToString(artwork) ?? "—"}</td>
 
-                  <td>
-                    <Cell variant="small" borderWidth={0}>
-                      {artwork.duration ?? "—"}
-                    </Cell>
-                  </td>
+                  <td>{artwork.duration ?? "—"}</td>
                 </tr>
               );
             })}
           </tbody>
-        </CompactTable>
-      </TableScroller>
-    </SheetPage>
+        </Table>
+      </div>
+    </main>
   );
 };
 

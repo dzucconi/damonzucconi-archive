@@ -1,0 +1,77 @@
+.sheet[data-half="bottom"] {
+  padding-top: 6in;
+}
+.sheet {
+  box-sizing: border-box;
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto;
+  padding: 0.5in 0.75in;
+  background: white;
+
+  @media screen {
+    margin-top: 2rem;
+  }
+}
+.label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  box-sizing: border-box;
+  width: 7in;
+  min-height: 3.5in;
+  margin: 0 auto;
+  padding: 0.35in;
+  color: #000;
+  background: white;
+  border: 1px solid currentColor;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 12pt;
+  line-height: 1.25;
+  text-align: left;
+
+  @media print {
+    width: 7in;
+    min-height: 3.5in;
+    margin: 0 auto;
+    border: 0;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}
+.artwork {
+  align-self: start;
+}
+.signature {
+  align-self: start;
+  width: 100%;
+}
+.signatureLine {
+  width: 66%;
+  height: 0.65in;
+  border-bottom: 1px solid currentColor;
+}
+.qr {
+  display: flex;
+  gap: 0.125in;
+  align-self: start;
+}
+.qrCode {
+  width: 1.5in;
+  height: 1.5in;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+.metaUrl {
+  overflow-wrap: anywhere;
+}
+.labelMeta {
+  margin-top: 0.08in;
+  font-size: 7pt;
+}

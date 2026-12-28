@@ -1,11 +1,5 @@
-import {
-  Box,
-  BoxProps,
-  Button,
-  Cell,
-  Stack,
-  useThemer,
-} from "@auspices/eos/client";
+import { useTheme } from "next-themes";
+import { Joined, Button } from "@auspices/iris";
 import React, {
   MouseEvent,
   useCallback,
@@ -31,7 +25,7 @@ type PlayerAction =
   | { type: "SET_DURATION"; duration: number }
   | { type: "ENDED" };
 
-export type AudioPlayerProps = BoxProps & {
+export type AudioPlayerProps = {
   trackId: string;
   src: string;
   title: string;
@@ -139,14 +133,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   onActivate,
   onAutoplayHandled,
   onEnded,
-  ...rest
 }) => {
-  const { theme } = useThemer();
-
-  const playedColor = theme.colors.primary;
-  const unplayedColor = theme.colors.secondary;
-  const markerColor = theme.colors.primary;
-
+  const { resolvedTheme } = useTheme();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [state, dispatch] = useReducer(
@@ -274,6 +262,9 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
       return;
     }
 
+    const styles = getComputedStyle(canvas);
+    const playedColor = styles.getPropertyValue("--iris-primary");
+    const unplayedColor = styles.getPropertyValue("--iris-secondary");
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       return;
@@ -304,10 +295,10 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     }
 
     if (progressX >= 0) {
-      ctx.fillStyle = markerColor;
+      ctx.fillStyle = playedColor;
       ctx.fillRect(progressX, 0, 1, height);
     }
-  }, [markerColor, peaks, playedColor, unplayedColor, visualProgress]);
+  }, [peaks, resolvedTheme, visualProgress]);
 
   useEffect(() => {
     drawPeaks();
@@ -359,57 +350,51 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   };
 
   return (
-    <Box width={["100%", "100%", "75%", "50%"]} {...rest} mx="auto">
-      <Stack direction="horizontal">
-        <Button
-          onClick={togglePlayback}
-          aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
-          title={title}
-          width={100}
-        >
-          {isPlaying ? <>Pause</> : <>Play</>}
-        </Button>
+    <Joined className="audio-player">
+      <Button
+        onClick={togglePlayback}
+        aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
+        title={title}
+        style={{ width: 100 }}
+      >
+        {isPlaying ? <>Pause</> : <>Play</>}
+      </Button>
 
-        <Cell
-          as="canvas"
-          ref={canvasRef as any}
-          onClick={(event) =>
-            handleSeek(event as unknown as MouseEvent<HTMLCanvasElement>)
-          }
-          aria-label={`${title} waveform`}
-          title={title}
-          p={0}
-          width="100%"
-          height={50}
-        />
+      <canvas
+        ref={canvasRef}
+        onClick={handleSeek}
+        aria-label={`${title} waveform`}
+        title={title}
 
-        <audio
-          ref={audioRef}
-          src={src}
-          preload="metadata"
-          onPlay={() => {
-            dispatch({ type: "SET_PLAYING", isPlaying: true });
-            onActivate(trackId);
-          }}
-          onPause={() => dispatch({ type: "SET_PLAYING", isPlaying: false })}
-          onEnded={() => {
-            dispatch({ type: "ENDED" });
-            onEnded(trackId);
-          }}
-          onTimeUpdate={(event) =>
-            dispatch({
-              type: "SET_CURRENT_TIME",
-              currentTime: event.currentTarget.currentTime,
-            })
-          }
-          onLoadedMetadata={(event) =>
-            dispatch({
-              type: "SET_DURATION",
-              duration: event.currentTarget.duration || 0,
-            })
-          }
-        />
-      </Stack>
-    </Box>
+        height={50}
+      />
+
+      <audio
+        ref={audioRef}
+        src={src}
+        preload="metadata"
+        onPlay={() => {
+          dispatch({ type: "SET_PLAYING", isPlaying: true });
+          onActivate(trackId);
+        }}
+        onPause={() => dispatch({ type: "SET_PLAYING", isPlaying: false })}
+        onEnded={() => {
+          dispatch({ type: "ENDED" });
+          onEnded(trackId);
+        }}
+        onTimeUpdate={(event) =>
+          dispatch({
+            type: "SET_CURRENT_TIME",
+            currentTime: event.currentTarget.currentTime,
+          })
+        }
+        onLoadedMetadata={(event) =>
+          dispatch({
+            type: "SET_DURATION",
+            duration: event.currentTarget.duration || 0,
+          })
+        }
+      />
+    </Joined>
   );
 };

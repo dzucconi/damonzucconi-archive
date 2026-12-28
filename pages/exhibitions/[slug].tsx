@@ -1,11 +1,14 @@
+import { Disclosure } from "../../components/core/Disclosure";
+import { LinksDropdown } from "../../components/pages/LinksDropdown";
+import { ArchiveGrid } from "../../components/core/Page";
 import { PageLayout } from "../../components/layouts/PageLayout";
 import { useRouter } from "next/router";
 import {
   useExhibitionsShowQuery,
   ExhibitionSlugsQuery,
 } from "../../generated/graphql";
-import { Cell, DefinitionList } from "../../components/core/DefinitionList";
-import { HTML, Stack, Box, Grid } from "@auspices/eos/client";
+import { DefinitionList } from "../../components/core/DefinitionList";
+import { Cell, ButtonLink, Joined, Prose, Stack } from "@auspices/iris";
 import { Back } from "../../components/core/Back";
 import {
   Thumbnail,
@@ -33,6 +36,12 @@ const EXHIBITIONS_SHOW_QUERY = gql`
       start_year: start_date(format: "%Y")
       end_year: end_date(format: "%Y")
       external_url
+      links(state: [SELECTED, PUBLISHED]) {
+        id
+        title
+        url
+        description
+      }
       description(format: HTML)
       descriptionPlain: description(format: PLAIN)
       curators {
@@ -110,22 +119,22 @@ const peopleDefinition = (
     {
       term: people.length === 1 ? term : `${term}s`,
       definition: (
-        <Stack>
+        <Joined direction="vertical">
           {people.map((person) =>
             person.website_url ? (
-              <Cell
+              <ButtonLink
+                className="definition-link"
                 key={person.id}
-                as="a"
                 href={person.website_url}
                 target="_blank"
               >
                 {person.name}
-              </Cell>
+              </ButtonLink>
             ) : (
               <Cell key={person.id}>{person.name}</Cell>
             ),
           )}
-        </Stack>
+        </Joined>
       ),
     },
   ];
@@ -150,6 +159,19 @@ const ExhibitionsShowPage = () => {
   }
 
   const { exhibition } = data;
+  const links = exhibition.links.filter(({ url }) => /^https?:\/\//i.test(url));
+  const website = exhibition.external_url?.trim();
+  if (
+    website &&
+    /^https?:\/\//i.test(website) &&
+    !links.some(({ url }) => url === website)
+  ) {
+    links.unshift({
+      id: "website",
+      title: exhibition.venue || "Exhibition website",
+      url: website,
+    });
+  }
   const zoomImages = exhibition.images.map((image) => image.url);
 
   return (
@@ -160,8 +182,8 @@ const ExhibitionsShowPage = () => {
         image={exhibition.metaImages?.[0]?.resized?.urls?.src}
       />
 
-      <Stack spacing={8}>
-        <Stack width="fit-content">
+      <Stack className="sections">
+        <Joined direction="vertical" className="fit">
           <Back href="/exhibitions" />
 
           <DefinitionList
@@ -181,22 +203,31 @@ const ExhibitionsShowPage = () => {
                 : []),
             ]}
           />
-        </Stack>
+          {links.length > 0 && <LinksDropdown term="Links" resources={links} />}
+        </Joined>
+
+        {exhibition.artworks.length > 0 && (
+          <Disclosure
+            key={String(slug)}
+            label={`Works exhibited (${exhibition.artworks.length})`}
+          >
+            <ArchiveGrid>
+              {exhibition.artworks.map((artwork) => (
+                <ThumbnailArtwork key={artwork.id} artwork={artwork} />
+              ))}
+            </ArchiveGrid>
+          </Disclosure>
+        )}
 
         {exhibition.description && (
-          <Box>
-            <HTML
-              mx="auto"
-              lineHeight={2}
-              fontSize={3}
-              maxWidth={["100%", "100%", "75%", "60%"]}
-              html={exhibition.description}
-            />
-          </Box>
+          <Prose
+            className="description"
+            dangerouslySetInnerHTML={{ __html: exhibition.description }}
+          />
         )}
 
         {exhibition.images.length > 0 && (
-          <Grid cellSize={["9rem", "10rem", "14rem"]}>
+          <ArchiveGrid>
             {exhibition.images.map((image, i) => {
               return (
                 <Thumbnail
@@ -207,15 +238,7 @@ const ExhibitionsShowPage = () => {
                 />
               );
             })}
-          </Grid>
-        )}
-
-        {exhibition.artworks.length > 0 && (
-          <Grid cellSize={["9rem", "10rem", "14rem"]}>
-            {exhibition.artworks.map((artwork) => (
-              <ThumbnailArtwork key={artwork.id} artwork={artwork} />
-            ))}
-          </Grid>
+          </ArchiveGrid>
         )}
       </Stack>
     </>

@@ -1,17 +1,21 @@
 import {
-  Box,
   Button,
-  Caret,
   Cell,
-  Dropdown,
-  Input,
-  Modal,
-  PaneOption,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+  Icon,
+  TextField,
+  Joined,
+  ToggleGroup,
+  ToggleItem,
   Stack,
-} from "@auspices/eos/client";
+} from "@auspices/iris";
 import { useRouter } from "next/router";
 import { ChangeEvent, FC, Fragment, useEffect, useMemo, useState } from "react";
-import styled from "styled-components";
+
 import { Loading } from "../components/core/Loading";
 import { Meta } from "../components/core/Meta";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
@@ -186,58 +190,39 @@ const toQuery = (options: ResolvedBioOptions) => {
   return query;
 };
 
-type SelectControlProps<T extends string> = {
+type ChoiceProps<T extends string> = {
   label: string;
   options: { label: string; value: T }[];
   value: T;
   onChange: (value: T) => void;
 };
 
-const SelectControl = <T extends string>({
+const Choice = <T extends string>({
   label,
   options,
   value,
   onChange,
-  ...rest
-}: SelectControlProps<T>) => {
-  const selected = options.find((option) => option.value === value);
-
+}: ChoiceProps<T>) => {
   return (
-    <Stack direction="horizontal" {...rest}>
-      <Cell variant="small">{label}</Cell>
-
-      <Dropdown
-        width="100%"
-        label={({ open, ref, disabled, onMouseDown, onClick }) => (
-          <Button
-            ref={ref}
-            variant="small"
-            disabled={disabled}
-            onMouseDown={onMouseDown}
-            onClick={onClick}
-            type="button"
-            width="100%"
-          >
-            {selected?.label ?? value}
-            <Caret ml={3} direction={open ? "up" : "down"} />
-          </Button>
-        )}
+    <Joined>
+      <Cell>{label}</Cell>
+      <ToggleGroup
+        type="single"
+        className="bio-options"
+        aria-label={label}
+        value={value}
+        onValueChange={(next) => {
+          const option = options.find((o) => o.value === next);
+          if (option) onChange(option.value);
+        }}
       >
-        {({ handleClose }) =>
-          options.map((option) => (
-            <PaneOption
-              key={option.value}
-              onClick={() => {
-                onChange(option.value);
-                handleClose();
-              }}
-            >
-              {option.label}
-            </PaneOption>
-          ))
-        }
-      </Dropdown>
-    </Stack>
+        {options.map((option) => (
+          <ToggleItem key={option.value} value={option.value}>
+            {option.label}
+          </ToggleItem>
+        ))}
+      </ToggleGroup>
+    </Joined>
   );
 };
 
@@ -251,10 +236,7 @@ const GroupSelectControl: FC<GroupSelectControlProps> = ({
   entries,
   selection,
   onChange,
-  ...rest
 }) => {
-  const [open, setOpen] = useState(false);
-
   const toggle = (index: number) => {
     const current = selection ?? [];
 
@@ -266,84 +248,52 @@ const GroupSelectControl: FC<GroupSelectControlProps> = ({
   };
 
   return (
-    <Stack direction="horizontal" {...rest}>
-      <Cell variant="small" style={{ whiteSpace: "nowrap" }}>
-        Group shows
-      </Cell>
+    <Joined>
+      <Cell>Group shows</Cell>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button>
+            {selection ? `Manual (${selection.length})` : "Automatic"}
+            <Icon name="down" />
+          </Button>
+        </DialogTrigger>
+        <DialogContent aria-describedby={undefined} className="group-picker">
+          <DialogTitle className="sr-only">Group shows</DialogTitle>
+          <div className="group-list">
+            <Joined direction="vertical">
+              {entries.map((entry, index) => {
+                const selected = selection?.includes(index) ?? false;
 
-      <Button
-        variant="small"
-        type="button"
-        width="100%"
-        onClick={() => setOpen(true)}
-      >
-        {selection ? `Manual (${selection.length})` : "Automatic"}
-        <Caret ml={3} direction="down" />
-      </Button>
-
-      {open && (
-        <Modal overlay zIndex={100} onClose={() => setOpen(false)}>
-          <Stack
-            bg="background"
-            border="1px solid"
-            borderColor="border"
-            width={["95vw", "90vw", "75ch"]}
-            maxHeight="85vh"
-          >
-            <Box overflowY="auto" minHeight={0}>
-              <Stack>
-                {entries.map((entry, index) => {
-                  const selected = selection?.includes(index) ?? false;
-
-                  return (
-                    <Button
-                      key={index}
-                      type="button"
-                      width="100%"
-                      flexShrink={0}
-                      justifyContent="flex-start"
-                      textAlign="left"
-                      selected={selected}
-                      onClick={() => toggle(index)}
-                    >
-                      {formatExhibitionLabel(entry)}
-                    </Button>
-                  );
-                })}
-              </Stack>
-            </Box>
-
-            <Stack direction="horizontal">
-              <Button
-                type="button"
-                flex={1}
-                onClick={() => onChange(undefined)}
-                disabled={selection === undefined}
-                style={{ zIndex: 0 }}
-              >
-                Automatic
-              </Button>
-
-              <Button type="button" onClick={() => setOpen(false)} flex={1}>
-                Done
-              </Button>
-            </Stack>
-          </Stack>
-        </Modal>
-      )}
-    </Stack>
+                return (
+                  <Button
+                    key={index}
+                    type="button"
+                    className="definition-link"
+                    aria-pressed={selected}
+                    onClick={() => toggle(index)}
+                  >
+                    {formatExhibitionLabel(entry)}
+                  </Button>
+                );
+              })}
+            </Joined>
+          </div>
+          <Joined equal>
+            <Button
+              onClick={() => onChange(undefined)}
+              disabled={selection === undefined}
+            >
+              Automatic
+            </Button>
+            <DialogClose asChild>
+              <Button>Done</Button>
+            </DialogClose>
+          </Joined>
+        </DialogContent>
+      </Dialog>
+    </Joined>
   );
 };
-
-const RerollableSentence = styled.span`
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-underline-offset: 0.2em;
-  }
-`;
 
 const Segments: FC<{ sentence: BioSentence }> = ({ sentence }) => {
   return (
@@ -501,29 +451,35 @@ const BioPage = () => {
     <>
       <Meta title="Bio" />
 
-      <Stack spacing={6}>
-        <Stack width="fit-content">
-          <SelectControl
+      <Stack className="section">
+        <Joined size="small" className="fit bio-controls" direction="vertical">
+          <Choice
             label="Length"
             options={LENGTH_OPTIONS}
             value={options.length}
             onChange={updateLength}
           />
 
-          <SelectControl
+          <Choice
             label="Selection"
             options={MODE_OPTIONS}
             value={options.mode}
             onChange={(mode) => updateOptions({ mode })}
           />
 
-          <CountControl
+          <TextField
+            type="number"
+            min={0}
+            max={10}
             label="Solo exhibitions"
             value={options.soloCount}
             onChange={updateCount("soloCount")}
           />
 
-          <CountControl
+          <TextField
+            type="number"
+            min={0}
+            max={10}
             label="Group exhibitions"
             value={options.groupCount}
             onChange={updateCount("groupCount")}
@@ -536,103 +492,50 @@ const BioPage = () => {
             onChange={(groupSelection) => updateOptions({ groupSelection })}
           />
 
-          <SelectControl
+          <Choice<CopyFormat>
             label="Format"
             options={FORMAT_OPTIONS}
             value={format}
             onChange={setFormat}
           />
 
-          <Stack direction="vertical">
-            <Button variant="small" type="button" onClick={regenerate}>
+          <Joined direction="vertical">
+            <Button type="button" onClick={regenerate}>
               Regenerate
             </Button>
 
-            <Button variant="small" type="button" onClick={copy}>
+            <Button type="button" onClick={copy}>
               {copied ? "Copied" : "Copy"}
             </Button>
-          </Stack>
-        </Stack>
+          </Joined>
+        </Joined>
 
-        <Stack spacing={3}>
-          <Box
-            fontSize={[2, 3, 4]}
-            lineHeight="body"
-            style={{ textWrap: "pretty" }}
-          >
+        <Stack gap="small">
+          <div className="bio-text">
             {bio.sentences.map((sentence, i) => (
               <Fragment key={sentence.key}>
                 {i > 0 && " "}
 
                 {isRerollable(sentence.key) ? (
-                  <RerollableSentence
+                  <span
+                    className="reroll"
                     title="Click to re-roll this sentence"
                     onClick={() => reroll(sentence.key as RerollableKey)}
                   >
                     <Segments sentence={sentence} />
-                  </RerollableSentence>
+                  </span>
                 ) : (
                   <Segments sentence={sentence} />
                 )}
               </Fragment>
             ))}
-          </Box>
-
-          <Box
-            as={Link}
-            href={router.asPath}
-            target="_blank"
-            fontSize={0}
-            color="secondary"
-          >
+          </div>
+          <Link className="section-label" href={router.asPath} target="_blank">
             {wordCount} / {characterCount}
-          </Box>
+          </Link>
         </Stack>
       </Stack>
     </>
-  );
-};
-
-type CountControlProps = {
-  label: string;
-  value: number;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-};
-
-const CountControl: FC<CountControlProps> = ({
-  label,
-  value,
-  onChange,
-  disabled,
-  ...rest
-}) => {
-  return (
-    <Stack direction="horizontal" {...rest}>
-      <Cell variant="small" style={{ whiteSpace: "nowrap" }}>
-        {label}
-      </Cell>
-
-      {/* eos filters the `disabled` prop from the DOM, so disable manually. */}
-      <Input
-        type="number"
-        min={0}
-        max={10}
-        value={value}
-        onChange={onChange}
-        readOnly={disabled}
-        tabIndex={disabled ? -1 : undefined}
-        aria-disabled={disabled}
-        color={disabled ? "tertiary" : "primary"}
-        borderColor={disabled ? "tertiary" : "border"}
-        style={disabled ? { pointerEvents: "none" } : undefined}
-        width="100%"
-        fontSize={[0, 0, 1]}
-        px={3}
-        py={2}
-        height="auto"
-      />
-    </Stack>
   );
 };
 

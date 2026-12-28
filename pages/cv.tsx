@@ -1,7 +1,5 @@
 import { gql } from "urql";
-import { Box, color, Stack } from "@auspices/eos/client";
-import styled from "styled-components";
-import { Cell } from "../components/core/DefinitionList";
+import { Cell, Joined, Stack } from "@auspices/iris";
 import { Loading } from "../components/core/Loading";
 import { Meta } from "../components/core/Meta";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
@@ -46,50 +44,44 @@ export const CvPage = () => {
     <>
       <Meta title="CV" />
 
-      <Stack spacing={6}>
+      <Stack className="section">
         {data.cv.categories.map((category) => (
-          <Box key={category.name} width="fit-content">
-            <Stack direction={["vertical", "vertical", "horizontal"]}>
-              <Cell>{category.name}</Cell>
+          <Joined
+            size="small"
+            direction="responsive"
+            key={category.name}
+            className="fit"
+          >
+            <Cell className="cv-label">{category.name}</Cell>
 
-              <Stack>
-                {category.years.map((year, i) => {
-                  return (
-                    <Stack
-                      key={i}
-                      direction={["vertical", "vertical", "horizontal"]}
-                    >
-                      <Cell>{year.year}</Cell>
+            <Joined direction="vertical">
+              {category.years.map((year, i) => {
+                return (
+                  <Joined key={i} direction="responsive">
+                    <Cell className="cv-label">{year.year}</Cell>
 
-                      <Cell display="block" flex={1}>
-                        {year.entries.map((entry, j) => {
-                          return (
-                            <Entry
-                              key={`${i}-${j}`}
-                              dangerouslySetInnerHTML={{
-                                __html: entry.to_html,
-                              }}
-                            />
-                          );
-                        })}
-                      </Cell>
-                    </Stack>
-                  );
-                })}
-              </Stack>
-            </Stack>
-          </Box>
+                    <Cell className="cv-entry">
+                      {year.entries.map((entry, j) => {
+                        return (
+                          <div
+                            key={`${i}-${j}`}
+                            dangerouslySetInnerHTML={{
+                              __html: entry.to_html,
+                            }}
+                          />
+                        );
+                      })}
+                    </Cell>
+                  </Joined>
+                );
+              })}
+            </Joined>
+          </Joined>
         ))}
       </Stack>
     </>
   );
 };
-
-const Entry = styled(Box)`
-  a {
-    color: ${color("primary")};
-  }
-`;
 
 CvPage.getLayout = NavigationLayout;
 
