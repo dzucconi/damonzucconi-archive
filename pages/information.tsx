@@ -1,17 +1,24 @@
-import { Button, Cell, Input, Joined, Select, Stack } from "@auspices/iris";
+import {
+  Button,
+  Cell,
+  Input,
+  Joined,
+  ThemeSwitch,
+  Stack,
+} from "@auspices/iris";
 import { DefinitionList } from "../components/core/DefinitionList";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Meta } from "../components/core/Meta";
 import { useTheme } from "next-themes";
 
-const THEME_OPTIONS = [
-  { label: "System", value: "system" },
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-];
+import { useEffect, useState } from "react";
 
 const InformationPage = () => {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const preference =
+    mounted && (theme === "light" || theme === "dark") ? theme : "system";
 
   return (
     <>
@@ -181,13 +188,7 @@ const InformationPage = () => {
                 {
                   term: "Theme",
                   definition: (
-                    <Select
-                      aria-label="Theme"
-                      size="small"
-                      options={THEME_OPTIONS}
-                      value={theme ?? "system"}
-                      onValueChange={setTheme}
-                    />
+                    <ThemeSwitch value={preference} onValueChange={setTheme} />
                   ),
                 },
               ],

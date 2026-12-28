@@ -7,9 +7,10 @@ import {
   DialogTrigger,
   DialogClose,
   Icon,
-  Input,
+  TextField,
   Joined,
-  Select,
+  ToggleGroup,
+  ToggleItem,
   Stack,
 } from "@auspices/iris";
 import { useRouter } from "next/router";
@@ -189,31 +190,38 @@ const toQuery = (options: ResolvedBioOptions) => {
   return query;
 };
 
-type SelectControlProps<T extends string> = {
+type ChoiceProps<T extends string> = {
   label: string;
   options: { label: string; value: T }[];
   value: T;
   onChange: (value: T) => void;
 };
 
-const SelectControl = <T extends string>({
+const Choice = <T extends string>({
   label,
   options,
   value,
   onChange,
-}: SelectControlProps<T>) => {
+}: ChoiceProps<T>) => {
   return (
     <Joined>
       <Cell>{label}</Cell>
-      <Select
+      <ToggleGroup
+        type="single"
+        className="bio-options"
         aria-label={label}
-        options={options}
         value={value}
-        onValueChange={(v) => {
-          const option = options.find((o) => o.value === v);
+        onValueChange={(next) => {
+          const option = options.find((o) => o.value === next);
           if (option) onChange(option.value);
         }}
-      />
+      >
+        {options.map((option) => (
+          <ToggleItem key={option.value} value={option.value}>
+            {option.label}
+          </ToggleItem>
+        ))}
+      </ToggleGroup>
     </Joined>
   );
 };
@@ -445,27 +453,33 @@ const BioPage = () => {
 
       <Stack className="section">
         <Joined size="small" className="fit bio-controls" direction="vertical">
-          <SelectControl
+          <Choice
             label="Length"
             options={LENGTH_OPTIONS}
             value={options.length}
             onChange={updateLength}
           />
 
-          <SelectControl
+          <Choice
             label="Selection"
             options={MODE_OPTIONS}
             value={options.mode}
             onChange={(mode) => updateOptions({ mode })}
           />
 
-          <CountControl
+          <TextField
+            type="number"
+            min={0}
+            max={10}
             label="Solo exhibitions"
             value={options.soloCount}
             onChange={updateCount("soloCount")}
           />
 
-          <CountControl
+          <TextField
+            type="number"
+            min={0}
+            max={10}
             label="Group exhibitions"
             value={options.groupCount}
             onChange={updateCount("groupCount")}
@@ -478,7 +492,7 @@ const BioPage = () => {
             onChange={(groupSelection) => updateOptions({ groupSelection })}
           />
 
-          <SelectControl
+          <Choice<CopyFormat>
             label="Format"
             options={FORMAT_OPTIONS}
             value={format}
@@ -522,35 +536,6 @@ const BioPage = () => {
         </Stack>
       </Stack>
     </>
-  );
-};
-
-type CountControlProps = {
-  label: string;
-  value: number;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-};
-
-const CountControl: FC<CountControlProps> = ({
-  label,
-  value,
-  onChange,
-  disabled,
-}) => {
-  return (
-    <Joined>
-      <Cell>{label}</Cell>
-      <Input
-        aria-label={label}
-        type="number"
-        min={0}
-        max={10}
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-      />
-    </Joined>
   );
 };
 

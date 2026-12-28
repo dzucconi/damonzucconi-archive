@@ -4,8 +4,7 @@ import { FileTile } from "@auspices/iris";
 import { FC } from "react";
 import { Thumbnail_ImageFragment } from "../../generated/graphql";
 import { useZoom } from "../core/useZoom";
-import { ContextMenu } from "../core/ContextMenu";
-import { useHover } from "./useHover";
+import { ImageActions } from "../core/ImageActions";
 
 export const THUMBNAIL_IMAGE_FRAGMENT = gql`
   fragment Thumbnail_image on Image {
@@ -47,24 +46,11 @@ export const Thumbnail: FC<ThumbnailProps> = ({
     src: image.url,
     initialIndex: zoomIndex,
   });
-  const {
-    mode,
-    handleMouseEnter,
-    handleMouseLeave,
-    handleOpen,
-    handleClose,
-    touch,
-  } = useHover();
 
   return (
     <>
       {zoomComponent}
-
-      <div
-        className="image-frame"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
+      <ImageActions image={image}>
         <FileTile
           label={image.title ?? ""}
           meta={image.description || `${image.width}×${image.height}`}
@@ -72,14 +58,7 @@ export const Thumbnail: FC<ThumbnailProps> = ({
         >
           <Preview image={image} alt={image.title ?? ""} />
         </FileTile>
-        {!touch && mode !== "Resting" && (
-          <ContextMenu
-            image={image}
-            onOpen={handleOpen}
-            onClose={handleClose}
-          />
-        )}
-      </div>
+      </ImageActions>{" "}
     </>
   );
 };

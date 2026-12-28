@@ -267,11 +267,27 @@
   position: relative;
   width: 100%;
 }
+.image-frame img {
+  -webkit-touch-callout: none;
+}
 .image-actions {
+  opacity: 0;
+  pointer-events: none;
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   z-index: 2;
+}
+.image-frame:focus-within .image-actions,
+.image-actions[data-state="open"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .image-frame:hover .image-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 .figure {
   display: block;
@@ -372,14 +388,20 @@
   height: 0.5rem;
   stroke-width: 2px;
 }
+.bio-controls {
+  width: min(100%, 22rem);
+}
 .bio-controls .iris-cell:first-child {
   flex-shrink: 0;
   white-space: nowrap;
 }
-.bio-controls .iris-cell:last-child {
-  gap: 0.5rem;
-  width: 100%;
-  justify-content: center;
+.bio-options,
+.bio-options > button,
+.bio-controls > .iris-joined > button {
+  flex: 1 1 auto;
+}
+.bio-options > button {
+  white-space: nowrap;
 }
 .group-picker {
   width: min(95vw, 75ch);

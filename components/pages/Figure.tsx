@@ -2,8 +2,7 @@ import { gql } from "urql";
 import { Image, PlainButton } from "@auspices/iris";
 import { FC } from "react";
 import { Figure_ImageFragment } from "../../generated/graphql";
-import { useHover } from "./useHover";
-import { ContextMenu } from "../core/ContextMenu";
+import { ImageActions } from "../core/ImageActions";
 import { useZoom } from "../core/useZoom";
 
 export const FIGURE_IMAGE_FRAGMENT = gql`
@@ -51,25 +50,11 @@ export const Figure: FC<FigureProps> = ({
     src: image.zoom.srcs._1x,
     initialIndex: zoomIndex,
   });
-  const {
-    mode,
-    handleMouseEnter,
-    handleMouseLeave,
-    handleOpen,
-    handleClose,
-    touch,
-  } = useHover();
 
   return (
     <>
       {zoomComponent}
-
-      <div
-        className="image-frame"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        style={{ maxWidth: image.display.width }}
-      >
+      <ImageActions image={image} maxWidth={image.display.width}>
         <PlainButton
           className="figure"
           aria-label="Zoom image"
@@ -85,14 +70,7 @@ export const Figure: FC<FigureProps> = ({
             alt={image.title ?? image.description ?? ""}
           />
         </PlainButton>
-        {!touch && mode !== "Resting" && (
-          <ContextMenu
-            image={image}
-            onOpen={handleOpen}
-            onClose={handleClose}
-          />
-        )}
-      </div>
+      </ImageActions>{" "}
     </>
   );
 };
