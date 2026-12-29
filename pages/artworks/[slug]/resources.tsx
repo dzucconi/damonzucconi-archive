@@ -53,11 +53,6 @@ const ARTWORKS_RESOURCES_QUERY = gql`
         width
         height
         url
-        placeholder: resized(width: 50, height: 50, blur: 10) {
-          urls {
-            src: _1x
-          }
-        }
         thumb: resized(width: 200, height: 200) {
           width
           height
