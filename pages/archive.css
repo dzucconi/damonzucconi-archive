@@ -458,26 +458,3 @@
   display: block;
   overflow-wrap: anywhere;
 }
-.disclosure .archive-grid {
-  margin-top: 1rem;
-}
-.disclosure summary {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 0.75rem;
-  cursor: pointer;
-  user-select: none;
-  margin-bottom: 0.125rem;
-}
-.disclosure summary::-webkit-details-marker {
-  display: none;
-}
-.disclosure summary svg {
-  width: 0.5rem;
-  height: 0.5rem;
-  transition: transform 250ms;
-}
-.disclosure[open] summary svg {
-  transform: rotate(90deg);
-}

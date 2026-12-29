@@ -1,7 +1,6 @@
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
-import Link from "next/link";
-import { Disclosure } from "../../components/core/Disclosure";
+import { LinksDropdown } from "../../components/pages/LinksDropdown";
 import { useRouter } from "next/router";
 import { Joined, Prose, Stack } from "@auspices/iris";
 import {
@@ -156,22 +155,19 @@ export const ArtworksShowPage = () => {
           <Tombstone artwork={artwork} />
 
           <Resources artwork={artwork} />
-        </Joined>
 
-        {artwork.exhibitions.length > 0 && (
-          <Disclosure
-            key={artwork.id}
-            label={`Exhibited in (${artwork.exhibitions.length})`}
-          >
-            <Stack gap="small" style={{ marginTop: "1rem" }}>
-              {artwork.exhibitions.map(({ slug, title, venue, city, year }) => (
-                <Link key={slug} href={`/exhibitions/${slug}`}>
-                  {[title, venue, city, year].filter(Boolean).join(", ")}
-                </Link>
-              ))}
-            </Stack>
-          </Disclosure>
-        )}
+          <LinksDropdown
+            term="Exhibited in"
+            resources={artwork.exhibitions.map(
+              ({ slug, title, venue, city, year }) => ({
+                id: slug,
+                title,
+                description: [venue, city, year].filter(Boolean).join(", "),
+                url: `/exhibitions/${slug}`,
+              }),
+            )}
+          />
+        </Joined>
 
         {artwork.src && (
           <Stack className="section">
