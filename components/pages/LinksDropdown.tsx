@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Menu,
   MenuTrigger,
@@ -21,12 +22,15 @@ export function LinksDropdown({
   term,
   resources,
 }: {
-  term: "Resources" | "Links";
+  term: "Resources" | "Links" | "Exhibited in";
   resources: Resource[];
 }) {
   if (resources.length === 0) {
     return null;
   }
+
+  const unit = term === "Exhibited in" ? "exhibition" : "link";
+  const count = `${resources.length} ${unit}${resources.length === 1 ? "" : "s"}`;
 
   return (
     <DefinitionList
@@ -38,34 +42,46 @@ export function LinksDropdown({
             <Menu>
               <MenuTrigger asChild>
                 <Button
-                  aria-label={term + " (" + resources.length + ")"}
+                  aria-label={`${term} (${count})`}
                   style={{ width: "100%" }}
                 >
-                  {resources.length}
-                  {term === "Resources" &&
-                    (resources.length === 1 ? " link" : " links")}
+                  {count}
                   <Icon name="down" />
                 </Button>
               </MenuTrigger>
               <MenuContent className="links-menu" align="start">
-                {resources.map((resource) => (
-                  <MenuItem asChild key={resource.id}>
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel={
-                        resource.noFollow ? "noreferrer nofollow" : "noreferrer"
-                      }
-                    >
+                {resources.map((resource) => {
+                  const label = (
+                    <>
                       {resource.title} {resource.size && <>({resource.size})</>}
                       {resource.description && (
                         <div className="section-label">
                           {resource.description}
                         </div>
                       )}
-                    </a>
-                  </MenuItem>
-                ))}
+                    </>
+                  );
+
+                  return (
+                    <MenuItem asChild key={resource.id}>
+                      {resource.url.startsWith("/") ? (
+                        <Link href={resource.url}>{label}</Link>
+                      ) : (
+                        <a
+                          href={resource.url}
+                          target="_blank"
+                          rel={
+                            resource.noFollow
+                              ? "noreferrer nofollow"
+                              : "noreferrer"
+                          }
+                        >
+                          {label}
+                        </a>
+                      )}
+                    </MenuItem>
+                  );
+                })}
               </MenuContent>
             </Menu>
           ),

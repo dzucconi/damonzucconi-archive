@@ -1,5 +1,6 @@
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
+import { LinksDropdown } from "../../components/pages/LinksDropdown";
 import { useRouter } from "next/router";
 import { Joined, Prose, Stack } from "@auspices/iris";
 import {
@@ -52,6 +53,13 @@ const ARTWORKS_SHOW_QUERY = gql`
       links(kind: DEFAULT, state: PUBLISHED) {
         title
         url
+      }
+      exhibitions(state: [SELECTED, PUBLISHED]) {
+        slug
+        title
+        venue
+        city
+        year
       }
       ...Resources_artwork
       embeds {
@@ -147,6 +155,18 @@ export const ArtworksShowPage = () => {
           <Tombstone artwork={artwork} />
 
           <Resources artwork={artwork} />
+
+          <LinksDropdown
+            term="Exhibited in"
+            resources={artwork.exhibitions.map(
+              ({ slug, title, venue, city, year }) => ({
+                id: slug,
+                title,
+                description: [venue, city, year].filter(Boolean).join(", "),
+                url: `/exhibitions/${slug}`,
+              }),
+            )}
+          />
         </Joined>
 
         {artwork.src && (

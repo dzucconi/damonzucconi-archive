@@ -62,11 +62,7 @@ const EXHIBITIONS_INDEX_QUERY = gql`
       city
       year
       images(limit: 1, state: PUBLISHED) {
-        placeholder: resized(width: 50, height: 50, blur: 10) {
-          urls {
-            src: _1x
-          }
-        }
+        id
         resized(width: 200, height: 200) {
           width
           height

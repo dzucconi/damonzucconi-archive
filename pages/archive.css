@@ -243,6 +243,10 @@
 .archive-grid .iris-file-caption:has(:empty) + .iris-meta {
   margin-top: 2px;
 }
+/* Keep the full image above the absolute preview even before hydration. */
+.iris-image > .iris-preview + img {
+  position: relative;
+}
 .archive-grid .iris-file-preview > .iris-image {
   height: auto;
   max-height: 100%;
@@ -457,27 +461,4 @@
 .links-menu a {
   display: block;
   overflow-wrap: anywhere;
-}
-.disclosure .archive-grid {
-  margin-top: 1rem;
-}
-.disclosure summary {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 0.75rem;
-  cursor: pointer;
-  user-select: none;
-  margin-bottom: 0.125rem;
-}
-.disclosure summary::-webkit-details-marker {
-  display: none;
-}
-.disclosure summary svg {
-  width: 0.5rem;
-  height: 0.5rem;
-  transition: transform 250ms;
-}
-.disclosure[open] summary svg {
-  transform: rotate(90deg);
 }

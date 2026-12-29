@@ -1,5 +1,6 @@
+import { ArchiveImage } from "./ArchiveImage";
 import { gql } from "urql";
-import { Image, PlainButton } from "@auspices/iris";
+import { PlainButton } from "@auspices/iris";
 import { FC } from "react";
 import { Figure_ImageFragment } from "../../generated/graphql";
 import { ImageActions } from "../core/ImageActions";
@@ -13,11 +14,6 @@ export const FIGURE_IMAGE_FRAGMENT = gql`
     url
     title
     description
-    placeholder: resized(width: 50, height: 50, blur: 10) {
-      urls {
-        src: _1x
-      }
-    }
     display: resized(width: 1200, height: 1200) {
       width
       height
@@ -60,9 +56,9 @@ export const Figure: FC<FigureProps> = ({
           aria-label="Zoom image"
           onClick={handleClick}
         >
-          <Image
+          <ArchiveImage
             indicator
-            placeholder={image.placeholder.urls.src}
+            imageId={image.id}
             src={image.display.srcs._1x}
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}

@@ -13,11 +13,7 @@ export const THUMBNAIL_IMAGE_FRAGMENT = gql`
     title
     description
     url
-    placeholder: resized(width: 50, height: 50, blur: 10) {
-      urls {
-        src: _1x
-      }
-    }
+    id
     thumb: resized(width: 200, height: 200) {
       width
       height

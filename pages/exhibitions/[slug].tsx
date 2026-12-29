@@ -1,4 +1,3 @@
-import { Disclosure } from "../../components/core/Disclosure";
 import { LinksDropdown } from "../../components/pages/LinksDropdown";
 import { ArchiveGrid } from "../../components/core/Page";
 import { PageLayout } from "../../components/layouts/PageLayout";
@@ -8,7 +7,18 @@ import {
   ExhibitionSlugsQuery,
 } from "../../generated/graphql";
 import { DefinitionList } from "../../components/core/DefinitionList";
-import { Cell, ButtonLink, Joined, Prose, Stack } from "@auspices/iris";
+import {
+  Button,
+  ButtonLink,
+  Cell,
+  Disclosure,
+  DisclosureContent,
+  DisclosureTrigger,
+  Icon,
+  Joined,
+  Prose,
+  Stack,
+} from "@auspices/iris";
 import { Back } from "../../components/core/Back";
 import {
   Thumbnail,
@@ -206,19 +216,6 @@ const ExhibitionsShowPage = () => {
           {links.length > 0 && <LinksDropdown term="Links" resources={links} />}
         </Joined>
 
-        {exhibition.artworks.length > 0 && (
-          <Disclosure
-            key={String(slug)}
-            label={`Works exhibited (${exhibition.artworks.length})`}
-          >
-            <ArchiveGrid>
-              {exhibition.artworks.map((artwork) => (
-                <ThumbnailArtwork key={artwork.id} artwork={artwork} />
-              ))}
-            </ArchiveGrid>
-          </Disclosure>
-        )}
-
         {exhibition.description && (
           <Prose
             className="description"
@@ -239,6 +236,24 @@ const ExhibitionsShowPage = () => {
               );
             })}
           </ArchiveGrid>
+        )}
+
+        {exhibition.artworks.length > 0 && (
+          <Disclosure key={String(slug)}>
+            <DisclosureTrigger asChild>
+              <Button>
+                Works exhibited ({exhibition.artworks.length})
+                <Icon name="down" />
+              </Button>
+            </DisclosureTrigger>
+            <DisclosureContent style={{ paddingTop: "1rem" }}>
+              <ArchiveGrid>
+                {exhibition.artworks.map((artwork) => (
+                  <ThumbnailArtwork key={artwork.id} artwork={artwork} />
+                ))}
+              </ArchiveGrid>
+            </DisclosureContent>
+          </Disclosure>
         )}
       </Stack>
     </>
