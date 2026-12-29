@@ -8,7 +8,7 @@ import { useZoom } from "../core/useZoom";
 
 export const FIGURE_IMAGE_FRAGMENT = gql`
   fragment Figure_image on Image {
-    blurhash
+    placeholder
     id
     width
     height
@@ -59,7 +59,7 @@ export const Figure: FC<FigureProps> = ({
         >
           <ArchiveImage
             indicator
-            imageId={image.id}
+            placeholder={image.placeholder ?? undefined}
             src={image.display.srcs._1x}
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}

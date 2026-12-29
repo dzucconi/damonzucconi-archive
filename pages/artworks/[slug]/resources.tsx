@@ -47,7 +47,7 @@ const ARTWORKS_RESOURCES_QUERY = gql`
       description(format: HTML)
       descriptionPlain: description(format: PLAIN)
       images(state: [DRAFT, SELECTED, PUBLISHED, ARCHIVED]) {
-        blurhash
+        placeholder
         id
         title
         state

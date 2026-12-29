@@ -730,6 +730,8 @@ export type Image = {
   height?: Maybe<Scalars['Int']>;
   id: Scalars['String'];
   largest_side_display_size?: Maybe<Scalars['Int']>;
+  /** Inline low-resolution WebP data URL */
+  placeholder?: Maybe<Scalars['String']>;
   position?: Maybe<Scalars['Int']>;
   resized: ResizedImage;
   scale?: Maybe<Scalars['Float']>;
@@ -1655,7 +1657,7 @@ export enum VisibilityEnum {
 
 export type Meta_ImageFragment = { __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } };
 
-export type Figure_ImageFragment = { __typename?: 'Image', blurhash?: string | null, id: string, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } } };
+export type Figure_ImageFragment = { __typename?: 'Image', placeholder?: string | null, id: string, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } } };
 
 export type Resources_ArtworkFragment = { __typename?: 'Artwork', productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> };
 
@@ -1664,9 +1666,9 @@ export type SearchQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type SearchQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string }> };
 
-export type Thumbnail_ImageFragment = { __typename?: 'Image', blurhash?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, id: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } };
+export type Thumbnail_ImageFragment = { __typename?: 'Image', placeholder?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, id: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } };
 
-export type ThumbnailArtwork_ArtworkFragment = { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> };
+export type ThumbnailArtwork_ArtworkFragment = { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> };
 
 export type ThumbnailArtwork_PriceFragment = { __typename?: 'Price', amount: string, was?: string | null };
 
@@ -1687,7 +1689,7 @@ export type ArtworksShowQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string, venue?: string | null, city?: string | null, year?: number | null }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, blurhash?: string | null, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
+export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string, venue?: string | null, city?: string | null, year?: number | null }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
 
 export type ArtworkSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1711,7 +1713,7 @@ export type ArtworksResourcesQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksResourcesQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, year: number, state: State, intent: ArtworkIntent, src?: string | null, created_at: string, updated_at: string, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, title?: string | null, state: State, width?: number | null, height?: number | null, url: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_name: string, file_content_type?: string | null, file_content_length?: any | null, state: State, url: string }>, allLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, kind: Kind, state: State, url: string }>, attachments: Array<{ __typename?: 'Attachment', id: string, title?: string | null, file_name: string, file_type: string, state: State, url: string }>, embeds: Array<{ __typename?: 'Embed', id: string }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null } };
+export type ArtworksResourcesQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, year: number, state: State, intent: ArtworkIntent, src?: string | null, created_at: string, updated_at: string, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, title?: string | null, state: State, width?: number | null, height?: number | null, url: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_name: string, file_content_type?: string | null, file_content_length?: any | null, state: State, url: string }>, allLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, kind: Kind, state: State, url: string }>, attachments: Array<{ __typename?: 'Attachment', id: string, title?: string | null, file_name: string, file_type: string, state: State, url: string }>, embeds: Array<{ __typename?: 'Embed', id: string }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null } };
 
 export type ArtworkResourcesSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1729,14 +1731,14 @@ export type ExhibitionsIndexQueryVariables = Exact<{
 }>;
 
 
-export type ExhibitionsIndexQuery = { __typename?: 'Query', exhibitions: Array<{ __typename?: 'Exhibition', id: string, slug: string, title: string, city?: string | null, year?: number | null, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
+export type ExhibitionsIndexQuery = { __typename?: 'Query', exhibitions: Array<{ __typename?: 'Exhibition', id: string, slug: string, title: string, city?: string | null, year?: number | null, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
 
 export type ExhibitionsShowQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, links: Array<{ __typename?: 'Link', id: string, title: string, url: string, description?: string | null }>, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, blurhash?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }> } };
+export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, links: Array<{ __typename?: 'Link', id: string, title: string, url: string, description?: string | null }>, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', src: string } } }> } };
 
 export type ExhibitionSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1753,7 +1755,7 @@ export type ArtworksIndexQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksIndexQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
+export type ArtworksIndexQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }> };
 
 export type ArtworksTableQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1765,7 +1767,7 @@ export type TagShowQueryVariables = Exact<{
 }>;
 
 
-export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, description?: string | null, title: string, display_prices: boolean, entries: Array<{ __typename?: 'TagEntry', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', blurhash?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }, price?: { __typename?: 'Price', amount: string, was?: string | null } | null }> } };
+export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, description?: string | null, title: string, display_prices: boolean, entries: Array<{ __typename?: 'TagEntry', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }, price?: { __typename?: 'Price', amount: string, was?: string | null } | null }> } };
 
 export type TagSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1795,7 +1797,7 @@ export const Meta_ImageFragmentDoc = gql`
     `;
 export const Figure_ImageFragmentDoc = gql`
     fragment Figure_image on Image {
-  blurhash
+  placeholder
   id
   width
   height
@@ -1836,7 +1838,7 @@ export const Resources_ArtworkFragmentDoc = gql`
     `;
 export const Thumbnail_ImageFragmentDoc = gql`
     fragment Thumbnail_image on Image {
-  blurhash
+  placeholder
   width
   height
   title
@@ -1862,7 +1864,7 @@ export const ThumbnailArtwork_ArtworkFragmentDoc = gql`
   material
   year
   images(limit: 1, state: PUBLISHED) {
-    blurhash
+    placeholder
     id
     resized(width: 200, height: 200) {
       width
@@ -2038,7 +2040,7 @@ export const ArtworksResourcesQueryDocument = gql`
     description(format: HTML)
     descriptionPlain: description(format: PLAIN)
     images(state: [DRAFT, SELECTED, PUBLISHED, ARCHIVED]) {
-      blurhash
+      placeholder
       id
       title
       state
@@ -2140,7 +2142,7 @@ export const ExhibitionsIndexQueryDocument = gql`
     city
     year
     images(limit: 1, state: PUBLISHED) {
-      blurhash
+      placeholder
       id
       resized(width: 200, height: 200) {
         width

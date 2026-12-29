@@ -1,4 +1,3 @@
-import { PagePreviews } from "../lib/previewSrc";
 import { AppProps } from "next/app";
 import "@auspices/iris/styles.css";
 import "./archive.css";
@@ -18,7 +17,6 @@ type NextPageWithLayout = NextPage & {
 
 type AppPageProps = AppProps["pageProps"] & {
   urqlState?: SSRData;
-  previews?: Record<string, string>;
 };
 
 const AppShell = ({ children }: { children: ReactNode }) => {
@@ -49,7 +47,7 @@ type AppPropsWithLayout = Omit<AppProps, "Component" | "pageProps"> & {
 
 const Provided = ({ Component, pageProps }: AppPropsWithLayout) => {
   const getLayout = Component.getLayout ?? ((page) => page);
-  const { urqlState, previews = {}, ...componentPageProps } = pageProps;
+  const { urqlState, ...componentPageProps } = pageProps;
 
   return (
     <ThemeProvider
@@ -58,11 +56,7 @@ const Provided = ({ Component, pageProps }: AppPropsWithLayout) => {
       enableSystem
     >
       <UrqlProvider urqlState={urqlState}>
-        <PagePreviews.Provider value={previews}>
-          <AppShell>
-            {getLayout(<Component {...componentPageProps} />)}
-          </AppShell>
-        </PagePreviews.Provider>
+        <AppShell>{getLayout(<Component {...componentPageProps} />)}</AppShell>
       </UrqlProvider>
     </ThemeProvider>
   );
