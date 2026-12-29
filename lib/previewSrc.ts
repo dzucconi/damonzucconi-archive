@@ -1,8 +1,8 @@
-import previews from "../generated/previews.json";
+import { createContext, useContext } from "react";
 
-const byId: Record<string, string> = previews;
+export const PagePreviews = createContext<Record<string, string>>({});
 
-export function previewSrc(id: string) {
-  const data = byId[id];
+export function usePreviewSrc(id: string) {
+  const data = useContext(PagePreviews)[id];
   return data ? `data:image/webp;base64,${data}` : undefined;
 }

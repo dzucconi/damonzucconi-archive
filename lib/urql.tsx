@@ -44,7 +44,7 @@ export const UrqlProvider = ({
 }) => {
   const { hydratedClient } = useMemo(
     () => createHydratedClient(urqlState),
-    [urqlState]
+    [urqlState],
   );
 
   return <Provider value={hydratedClient}>{children}</Provider>;
@@ -55,34 +55,44 @@ export const withUrql = <C extends NextPage<any, any>>(AppOrPage: C) => {
 };
 
 export const buildGetStaticProps = (
-  getOptions: (ctx: GetStaticPropsContext) => Parameters<typeof client.query>
+  getOptions: (ctx: GetStaticPropsContext) => Parameters<typeof client.query>,
 ) => {
   return async (ctx: GetStaticPropsContext) => {
-    const ssrCache = ssrExchange({ isClient: false });
-
-    const client = createClient({
-      url: GRAPHQL_ENDPOINT,
-      exchanges: [cacheExchange, ssrCache, fetchExchange],
-    });
-
-    const result = await client.query(...getOptions(ctx)).toPromise();
-
-    if (result.error) {
-      const isNotFound = result.error.graphQLErrors.some(
-        (error) => error.extensions?.code === "NOT_FOUND"
-      );
-
-      if (isNotFound) {
-        return { notFound: true, revalidate: 60 };
-      }
-
-      throw result.error;
-    }
-
-    if (!result.data) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    return { props: { urqlState: ssrCache.extractData() }, revalidate: 60 };
+    return { ...(await getPageProps(...getOptions(ctx))), revalidate: 60 };
   };
 };
+
+export async function getPageProps(
+  ...options: Parameters<typeof client.query>
+) {
+  const ssrCache = ssrExchange({ isClient: false });
+
+  const client = createClient({
+    url: GRAPHQL_ENDPOINT,
+    exchanges: [cacheExchange, ssrCache, fetchExchange],
+  });
+
+  const result = await client.query(...options).toPromise();
+
+  if (result.error) {
+    const isNotFound = result.error.graphQLErrors.some(
+      (error) => error.extensions?.code === "NOT_FOUND",
+    );
+
+    if (isNotFound) {
+      return { notFound: true as const };
+    }
+
+    throw result.error;
+  }
+
+  if (!result.data) {
+    return { notFound: true as const };
+  }
+
+  const previews =
+    typeof window === "undefined"
+      ? await (await import("./pagePreviews")).pagePreviews(result.data)
+      : {};
+  return { props: { urqlState: ssrCache.extractData(), previews } };
+}
