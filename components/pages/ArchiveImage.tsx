@@ -1,12 +1,11 @@
 import { Image, type ImageProps } from "@auspices/iris";
 import { useCallback, useState } from "react";
-import { previewSrc } from "../../lib/previewSrc";
 
-type ArchiveImageProps = Omit<ImageProps, "placeholder" | "ref"> & {
-  imageId: string;
-};
-
-export function ArchiveImage({ imageId, indicator, ...props }: ArchiveImageProps) {
+export function ArchiveImage({
+  placeholder,
+  indicator,
+  ...props
+}: Omit<ImageProps, "ref">) {
   // Iris handles later load events. A cached image may finish before hydration.
   const [complete, setComplete] = useState(false);
   const checkImage = useCallback((image: HTMLImageElement | null) => {
@@ -17,7 +16,7 @@ export function ArchiveImage({ imageId, indicator, ...props }: ArchiveImageProps
     <Image
       {...props}
       ref={checkImage}
-      placeholder={complete ? undefined : previewSrc(imageId)}
+      placeholder={complete ? undefined : placeholder}
       indicator={indicator && !complete}
     />
   );

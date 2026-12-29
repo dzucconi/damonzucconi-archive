@@ -1,8 +1,7 @@
 import { Preview } from "../components/pages/Preview";
 import { ArchiveGrid } from "../components/core/Page";
 import { gql } from "urql";
-import { useMemo } from "react";
-import { useRouter } from "next/router";
+import type { GetServerSidePropsContext } from "next";
 import type { ParsedUrlQuery } from "querystring";
 import {
   ExhibitionKind,
@@ -14,7 +13,7 @@ import Link from "next/link";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
 import { Meta } from "../components/core/Meta";
-import { buildGetStaticProps, withUrql } from "../lib/urql";
+import { getPageProps, withUrql } from "../lib/urql";
 
 const DEFAULT_STATE = [State.Selected, State.Published];
 const DEFAULT_KIND = ExhibitionKind.Solo;
@@ -49,7 +48,7 @@ const parseExhibitionFilters = (query: ParsedUrlQuery) => {
 
   return {
     state: states.length > 0 ? states : DEFAULT_STATE,
-    kind: parsedKind,
+    ...(parsedKind && { kind: parsedKind }),
   };
 };
 
@@ -62,6 +61,7 @@ const EXHIBITIONS_INDEX_QUERY = gql`
       city
       year
       images(limit: 1, state: PUBLISHED) {
+        placeholder
         id
         resized(width: 200, height: 200) {
           width
@@ -77,16 +77,11 @@ const EXHIBITIONS_INDEX_QUERY = gql`
   }
 `;
 
-const ExhibitionsIndexPage = () => {
-  const router = useRouter();
-  const variables = useMemo(
-    () =>
-      router.isReady
-        ? parseExhibitionFilters(router.query)
-        : { state: DEFAULT_STATE, kind: DEFAULT_KIND },
-    [router.isReady, router.query],
-  );
-
+const ExhibitionsIndexPage = ({
+  variables,
+}: {
+  variables: ReturnType<typeof parseExhibitionFilters>;
+}) => {
   const [{ fetching, error, data }] = useExhibitionsIndexQuery({
     variables,
   });
@@ -135,7 +130,17 @@ ExhibitionsIndexPage.getLayout = NavigationLayout;
 
 export default withUrql(ExhibitionsIndexPage);
 
-export const getStaticProps = buildGetStaticProps(() => [
-  EXHIBITIONS_INDEX_QUERY,
-  { state: DEFAULT_STATE, kind: DEFAULT_KIND },
-]);
+// Include only the requested covers in the initial HTML, even for filtered views.
+export async function getServerSideProps({
+  query,
+  res,
+}: GetServerSidePropsContext) {
+  const variables = parseExhibitionFilters(query);
+  const result = await getPageProps(EXHIBITIONS_INDEX_QUERY, variables);
+  if (result.notFound) return result;
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=60, stale-while-revalidate=60",
+  );
+  return { props: { ...result.props, variables } };
+}

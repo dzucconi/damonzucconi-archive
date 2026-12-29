@@ -44,7 +44,7 @@ export const UrqlProvider = ({
 }) => {
   const { hydratedClient } = useMemo(
     () => createHydratedClient(urqlState),
-    [urqlState]
+    [urqlState],
   );
 
   return <Provider value={hydratedClient}>{children}</Provider>;
@@ -55,34 +55,62 @@ export const withUrql = <C extends NextPage<any, any>>(AppOrPage: C) => {
 };
 
 export const buildGetStaticProps = (
-  getOptions: (ctx: GetStaticPropsContext) => Parameters<typeof client.query>
+  getOptions: (ctx: GetStaticPropsContext) => Parameters<typeof client.query>,
 ) => {
   return async (ctx: GetStaticPropsContext) => {
-    const ssrCache = ssrExchange({ isClient: false });
-
-    const client = createClient({
-      url: GRAPHQL_ENDPOINT,
-      exchanges: [cacheExchange, ssrCache, fetchExchange],
-    });
-
-    const result = await client.query(...getOptions(ctx)).toPromise();
-
-    if (result.error) {
-      const isNotFound = result.error.graphQLErrors.some(
-        (error) => error.extensions?.code === "NOT_FOUND"
-      );
-
-      if (isNotFound) {
-        return { notFound: true, revalidate: 60 };
-      }
-
-      throw result.error;
-    }
-
-    if (!result.data) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    return { props: { urqlState: ssrCache.extractData() }, revalidate: 60 };
+    return { ...(await getPageProps(...getOptions(ctx))), revalidate: 60 };
   };
 };
+
+export async function getPageProps(
+  ...options: Parameters<typeof client.query>
+) {
+  const ssrCache = ssrExchange({ isClient: false });
+
+  const client = createClient({
+    url: GRAPHQL_ENDPOINT,
+    exchanges: [cacheExchange, ssrCache, fetchExchange],
+  });
+
+  let result = await client.query(...options).toPromise();
+  const originalKey = result.operation.key;
+
+  // During the API rollout, retry only a missing Image.placeholder field.
+  // Hydrate the original query key so the browser never repeats the failed query.
+  const errors = result.error?.graphQLErrors;
+  if (
+    errors?.length &&
+    errors.every(
+      ({ extensions }) =>
+        extensions?.code === "undefinedField" &&
+        extensions.typeName === "Image" &&
+        extensions.fieldName === "placeholder",
+    )
+  ) {
+    const { visit } = await import("graphql");
+    const query = visit(result.operation.query, {
+      Field: (field) => (field.name.value === "placeholder" ? null : undefined),
+    });
+    result = await client.query(query, options[1], options[2]).toPromise();
+  }
+
+  if (result.error) {
+    const isNotFound = result.error.graphQLErrors.some(
+      (error) => error.extensions?.code === "NOT_FOUND",
+    );
+
+    if (isNotFound) {
+      return { notFound: true as const };
+    }
+
+    throw result.error;
+  }
+
+  if (!result.data) {
+    return { notFound: true as const };
+  }
+
+  const cache = ssrCache.extractData();
+  const urqlState = { [originalKey]: cache[result.operation.key] };
+  return { props: { urqlState } };
+}

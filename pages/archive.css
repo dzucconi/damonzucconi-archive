@@ -243,10 +243,6 @@
 .archive-grid .iris-file-caption:has(:empty) + .iris-meta {
   margin-top: 2px;
 }
-/* Keep the full image above the absolute preview even before hydration. */
-.iris-image > .iris-preview + img {
-  position: relative;
-}
 .archive-grid .iris-file-preview > .iris-image {
   height: auto;
   max-height: 100%;

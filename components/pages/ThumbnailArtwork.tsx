@@ -16,6 +16,7 @@ export const THUMBNAIL_ARTWORK_FRAGMENT = gql`
     material
     year
     images(limit: 1, state: PUBLISHED) {
+      placeholder
       id
       resized(width: 200, height: 200) {
         width
