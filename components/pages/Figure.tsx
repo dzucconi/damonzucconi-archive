@@ -8,6 +8,7 @@ import { useZoom } from "../core/useZoom";
 
 export const FIGURE_IMAGE_FRAGMENT = gql`
   fragment Figure_image on Image {
+    blurhash
     id
     width
     height

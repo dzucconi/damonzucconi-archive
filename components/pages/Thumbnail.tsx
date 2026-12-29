@@ -8,6 +8,7 @@ import { ImageActions } from "../core/ImageActions";
 
 export const THUMBNAIL_IMAGE_FRAGMENT = gql`
   fragment Thumbnail_image on Image {
+    blurhash
     width
     height
     title

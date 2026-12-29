@@ -72,7 +72,27 @@ export async function getPageProps(
     exchanges: [cacheExchange, ssrCache, fetchExchange],
   });
 
-  const result = await client.query(...options).toPromise();
+  let result = await client.query(...options).toPromise();
+  const originalKey = result.operation.key;
+
+  // During the API rollout, retry only a missing Image.blurhash field.
+  // Hydrate the original query key so the browser never repeats the failed query.
+  const errors = result.error?.graphQLErrors;
+  if (
+    errors?.length &&
+    errors.every(
+      ({ extensions }) =>
+        extensions?.code === "undefinedField" &&
+        extensions.typeName === "Image" &&
+        extensions.fieldName === "blurhash",
+    )
+  ) {
+    const { visit } = await import("graphql");
+    const query = visit(result.operation.query, {
+      Field: (field) => (field.name.value === "blurhash" ? null : undefined),
+    });
+    result = await client.query(query, options[1], options[2]).toPromise();
+  }
 
   if (result.error) {
     const isNotFound = result.error.graphQLErrors.some(
@@ -94,5 +114,7 @@ export async function getPageProps(
     typeof window === "undefined"
       ? await (await import("./pagePreviews")).pagePreviews(result.data)
       : {};
-  return { props: { urqlState: ssrCache.extractData(), previews } };
+  const cache = ssrCache.extractData();
+  const urqlState = { [originalKey]: cache[result.operation.key] };
+  return { props: { urqlState, previews } };
 }
