@@ -730,7 +730,7 @@ export type Image = {
   height?: Maybe<Scalars['Int']>;
   id: Scalars['String'];
   largest_side_display_size?: Maybe<Scalars['Int']>;
-  /** Inline low-resolution WebP data URL */
+  /** Inline low-resolution image data URL */
   placeholder?: Maybe<Scalars['String']>;
   position?: Maybe<Scalars['Int']>;
   resized: ResizedImage;
