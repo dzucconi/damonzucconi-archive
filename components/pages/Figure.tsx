@@ -1,6 +1,6 @@
-import { previewSrc } from "../../lib/previewSrc";
+import { ArchiveImage } from "./ArchiveImage";
 import { gql } from "urql";
-import { Image, PlainButton } from "@auspices/iris";
+import { PlainButton } from "@auspices/iris";
 import { FC } from "react";
 import { Figure_ImageFragment } from "../../generated/graphql";
 import { ImageActions } from "../core/ImageActions";
@@ -56,9 +56,9 @@ export const Figure: FC<FigureProps> = ({
           aria-label="Zoom image"
           onClick={handleClick}
         >
-          <Image
+          <ArchiveImage
             indicator
-            placeholder={previewSrc(image.id)}
+            imageId={image.id}
             src={image.display.srcs._1x}
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}
