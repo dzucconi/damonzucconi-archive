@@ -13,11 +13,10 @@ import type { ReactElement } from "react";
 
 type ImageActionsProps = {
   image: { url: string; width?: number | null; height?: number | null };
-  maxWidth?: number;
   children: ReactElement;
 };
 
-export function ImageActions({ image, maxWidth, children }: ImageActionsProps) {
+export function ImageActions({ image, children }: ImageActionsProps) {
   const download = (
     <a href={image.url} target="_blank" rel="noreferrer">
       Download image
@@ -30,7 +29,7 @@ export function ImageActions({ image, maxWidth, children }: ImageActionsProps) {
     </a>
   );
   return (
-    <div className="image-frame" style={{ maxWidth }}>
+    <div className="image-frame">
       <ContextMenu>
         <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
         <ContextMenuContent>

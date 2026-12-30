@@ -298,6 +298,10 @@
   top: 1rem;
   right: 1rem;
 }
+.figure-caption {
+  margin-top: 0.5rem;
+  font-size: var(--iris-size);
+}
 
 /* Index and resource tables */
 .iris-tag {
