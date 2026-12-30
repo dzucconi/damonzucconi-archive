@@ -1684,6 +1684,13 @@ export type NotFoundExhibitionsQueryVariables = Exact<{ [key: string]: never; }>
 
 export type NotFoundExhibitionsQuery = { __typename?: 'Query', exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string }> };
 
+export type SitemapQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type SitemapQuery = { __typename?: 'Query', artworks: Array<{ __typename?: 'Artwork', slug: string, updated_at: string, images: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', _1x: string } } }> }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, updated_at: string, images: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', _1x: string } } }> }>, tags: Array<{ __typename?: 'Tag', slug: string, updated_at: string }> };
+
+export type SitemapImageFragment = { __typename?: 'Image', resized: { __typename?: 'ResizedImage', urls: { __typename?: 'RetinaImage', _1x: string } } };
+
 export type ArtworksShowQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
@@ -1904,6 +1911,15 @@ export const Tombstone_ArtworkFragmentDoc = gql`
   collector_byline
 }
     `;
+export const SitemapImageFragmentDoc = gql`
+    fragment SitemapImage on Image {
+  resized(width: 1200, height: 1200) {
+    urls {
+      _1x
+    }
+  }
+}
+    `;
 export const SearchQueryDocument = gql`
     query SearchQuery {
   artworks(state: [SELECTED, PUBLISHED]) {
@@ -1940,6 +1956,32 @@ export const NotFoundExhibitionsQueryDocument = gql`
 
 export function useNotFoundExhibitionsQuery(options?: Omit<Urql.UseQueryArgs<NotFoundExhibitionsQueryVariables>, 'query'>) {
   return Urql.useQuery<NotFoundExhibitionsQuery, NotFoundExhibitionsQueryVariables>({ query: NotFoundExhibitionsQueryDocument, ...options });
+};
+export const SitemapDocument = gql`
+    query Sitemap {
+  artworks(state: [SELECTED, PUBLISHED]) {
+    slug
+    updated_at(format: "%Y-%m-%d")
+    images(state: [SELECTED, PUBLISHED]) {
+      ...SitemapImage
+    }
+  }
+  exhibitions(state: [SELECTED, PUBLISHED]) {
+    slug
+    updated_at(format: "%Y-%m-%d")
+    images(state: [SELECTED, PUBLISHED]) {
+      ...SitemapImage
+    }
+  }
+  tags(state: [SELECTED, PUBLISHED], visibility: PUBLIC) {
+    slug
+    updated_at(format: "%Y-%m-%d")
+  }
+}
+    ${SitemapImageFragmentDoc}`;
+
+export function useSitemapQuery(options?: Omit<Urql.UseQueryArgs<SitemapQueryVariables>, 'query'>) {
+  return Urql.useQuery<SitemapQuery, SitemapQueryVariables>({ query: SitemapDocument, ...options });
 };
 export const ArtworksShowQueryDocument = gql`
     query ArtworksShowQuery($id: ID!) {

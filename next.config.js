@@ -4,6 +4,7 @@ const nextConfig = {
   async rewrites() {
     // Keep the default tab static and render only filtered views on demand.
     return {
+      afterFiles: [{ source: "/sitemap.xml", destination: "/api/sitemap" }],
       beforeFiles: ["state", "kind"].map((key) => ({
         source: "/exhibitions",
         has: [{ type: "query", key }],

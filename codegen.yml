@@ -2,6 +2,7 @@ overwrite: true
 schema: "${NEXT_PUBLIC_GRAPHQL_ENDPOINT:https://api.damonzucconi.com/graph}"
 documents:
   - pages/**/*.tsx
+  - pages/api/**/*.ts
   - components/**/*.tsx
   - templates/**/*.tsx
 generates:
