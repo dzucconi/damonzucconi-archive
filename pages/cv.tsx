@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { CV_CATEGORIES } from "../lib/bio";
 import { gql } from "urql";
 import { Cell, Joined, Stack } from "@auspices/iris";
 import { Loading } from "../components/core/Loading";
@@ -42,7 +44,10 @@ export const CvPage = () => {
 
   return (
     <>
-      <Meta title="CV" />
+      <Meta
+        title="CV"
+        description="Damon Zucconi’s education, solo and group exhibitions, screenings, bibliography and publications."
+      />
 
       <Stack className="section">
         {data.cv.categories.map((category) => (
@@ -52,7 +57,15 @@ export const CvPage = () => {
             key={category.name}
             className="fit"
           >
-            <Cell className="cv-label">{category.name}</Cell>
+            <Cell className="cv-label">
+              {category.name === CV_CATEGORIES.soloExhibitions ? (
+                <Link href="/exhibitions">{category.name}</Link>
+              ) : category.name === CV_CATEGORIES.groupExhibitions ? (
+                <Link href="/group-exhibitions">{category.name}</Link>
+              ) : (
+                category.name
+              )}
+            </Cell>
 
             <Joined direction="vertical">
               {category.years.map((year, i) => {

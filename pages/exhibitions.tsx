@@ -46,8 +46,10 @@ export const EXHIBITIONS_INDEX_QUERY = gql`
 
 const ExhibitionsIndexPage = ({
   variables = DEFAULT_FILTERS,
+  filtered = false,
 }: {
   variables?: ExhibitionsIndexQueryVariables;
+  filtered?: boolean;
 }) => {
   const [{ fetching, error, data }] = useExhibitionsIndexQuery({
     variables,
@@ -62,10 +64,22 @@ const ExhibitionsIndexPage = ({
   }
 
   const { exhibitions } = data;
+  const group = variables.kind === ExhibitionKind.Group;
 
   return (
     <>
-      <Meta title="Exhibitions" />
+      <Meta
+        title={group ? "Group Exhibitions" : "Exhibitions"}
+        description={
+          group
+            ? "Group exhibitions featuring work by Damon Zucconi."
+            : "Exhibitions of work by Damon Zucconi."
+        }
+        canonicalUrl={group ? "/group-exhibitions" : "/exhibitions"}
+        noIndex={filtered}
+        noFollow={false}
+        items={exhibitions.map(({ slug }) => `/exhibitions/${slug}`)}
+      />
 
       <ArchiveGrid>
         {exhibitions.map((exhibition) => {
