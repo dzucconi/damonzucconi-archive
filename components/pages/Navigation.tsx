@@ -1,6 +1,8 @@
 import { ButtonLink, Joined } from "@auspices/iris";
 import { useRouter } from "next/router";
 import Link from "next/link";
+import { Provider } from "urql";
+import { client } from "../../lib/urql";
 import { Search } from "./Search";
 
 const ITEMS = [
@@ -28,7 +30,10 @@ export function Navigation() {
           </Link>
         ))}
       </Joined>
-      <Search />
+      {/* The search index is shared across pages, unlike each page's hydrated data. */}
+      <Provider value={client}>
+        <Search />
+      </Provider>
     </Joined>
   );
 }

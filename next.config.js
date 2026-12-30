@@ -1,6 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    // Keep the default tab static and render only filtered views on demand.
+    return {
+      beforeFiles: ["state", "kind"].map((key) => ({
+        source: "/exhibitions",
+        has: [{ type: "query", key }],
+        destination: "/filtered-exhibitions",
+      })),
+    };
+  },
   async headers() {
     return [
       {
