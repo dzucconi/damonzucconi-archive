@@ -241,7 +241,7 @@ const ExhibitionsShowPage = () => {
         {exhibition.artworks.length > 0 && (
           <Disclosure key={String(slug)}>
             <DisclosureTrigger asChild>
-              <Button>
+              <Button size="small">
                 Works exhibited ({exhibition.artworks.length})
                 <Icon name="down" />
               </Button>
