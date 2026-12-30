@@ -9,7 +9,7 @@
   body {
     background: var(--iris-background);
     color: var(--iris-primary);
-    font: 400 1rem/1.33 var(--iris-font);
+    font: 400 var(--iris-size)/1.33 var(--iris-font);
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
   }
@@ -35,11 +35,10 @@
   }
 }
 :root {
-  --iris-secondary: #7a7a7a;
+  --display-size: 1.5rem;
   --external: #0000d9;
 }
 [data-iris-theme="dark"] {
-  --iris-secondary: #a0a0a0;
   --external: #1c8bf2;
 }
 /* Page layout and navigation */
@@ -83,9 +82,6 @@
   .navigation {
     width: fit-content;
   }
-}
-.iris-input::placeholder {
-  color: #757575;
 }
 .search {
   position: relative;
@@ -167,12 +163,8 @@
   color: var(--external);
   text-align: center;
 }
-.work-link,
 .description {
-  font-size: 1.125rem;
   line-height: 1.33;
-}
-.description {
   width: 100%;
   margin-inline: auto;
 }
@@ -197,7 +189,7 @@
   right: 0;
   padding: 0.5rem;
   color: var(--iris-secondary);
-  font-size: 0.75rem;
+  font-size: var(--iris-size);
 }
 .url-bar {
   display: block;
@@ -205,7 +197,7 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--iris-hint);
-  padding: 0.75rem 1.5rem;
+  padding: var(--iris-py) var(--iris-px);
   text-align: center;
   font-size: var(--iris-size);
   transition: background 250ms;
@@ -220,8 +212,8 @@
   background: linear-gradient(
     to right,
     var(--iris-hint),
-    transparent 1.5rem,
-    transparent calc(100% - 1.5rem),
+    transparent var(--iris-px),
+    transparent calc(100% - var(--iris-px)),
     var(--iris-hint)
   );
   transition: opacity 250ms;
@@ -298,12 +290,15 @@
   top: 1rem;
   right: 1rem;
 }
+.figure-caption {
+  margin-top: 0.5rem;
+  font-size: var(--iris-size);
+}
 
 /* Index and resource tables */
 .iris-tag {
   white-space: nowrap;
-  font-size: 0.875rem;
-  padding-inline: 0.5rem;
+  padding-inline: var(--iris-px);
 }
 .resource-table td:first-child {
   overflow-wrap: anywhere;
@@ -347,10 +342,9 @@
   color: var(--iris-secondary);
 }
 .section-label {
-  font-size: 0.75rem;
+  font-size: var(--iris-size);
 }
 .resource-description {
-  font-size: 0.875rem;
   margin: 0;
 }
 @media (max-width: 29.999em) {
@@ -415,14 +409,9 @@
 .bio-text {
   text-wrap: pretty;
 }
-@media (min-width: 30em) {
-  .bio-text {
-    font-size: 1.125rem;
-  }
-}
 @media (min-width: 48em) {
   .bio-text {
-    font-size: 1.5rem;
+    font-size: var(--display-size);
   }
 }
 .reroll {

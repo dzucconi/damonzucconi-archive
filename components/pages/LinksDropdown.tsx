@@ -55,7 +55,7 @@ export function LinksDropdown({
                     <>
                       {resource.title} {resource.size && <>({resource.size})</>}
                       {resource.description && (
-                        <div className="section-label">
+                        <div className="section-label" data-iris-size="xsmall">
                           {resource.description}
                         </div>
                       )}

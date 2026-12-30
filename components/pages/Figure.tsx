@@ -48,10 +48,13 @@ export const Figure: FC<FigureProps> = ({
     initialIndex: zoomIndex,
   });
 
+  const title = image.title?.trim();
+  const description = image.description?.trim();
+
   return (
-    <>
+    <figure style={{ maxWidth: image.display.width }}>
       {zoomComponent}
-      <ImageActions image={image} maxWidth={image.display.width}>
+      <ImageActions image={image}>
         <PlainButton
           className="figure"
           aria-label="Zoom image"
@@ -64,10 +67,16 @@ export const Figure: FC<FigureProps> = ({
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}
             height={image.display.height}
-            alt={image.title ?? image.description ?? ""}
+            alt={title || description || ""}
           />
         </PlainButton>
-      </ImageActions>{" "}
-    </>
+      </ImageActions>
+      {(title || description) && (
+        <figcaption className="figure-caption" data-iris-size="xsmall">
+          {title}
+          {description && <div className="secondary">{description}</div>}
+        </figcaption>
+      )}
+    </figure>
   );
 };

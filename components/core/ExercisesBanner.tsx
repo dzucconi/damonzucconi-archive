@@ -16,7 +16,8 @@ export const ExercisesBanner: FC = () => {
     >
       {text}{" "}
       <PlainButton
-        style={{ textDecoration: "underline", fontSize: ".875rem" }}
+        data-iris-size="small"
+        style={{ textDecoration: "underline", fontSize: "var(--iris-size)" }}
         onClick={() => {
           setText(randomTriplet());
         }}
