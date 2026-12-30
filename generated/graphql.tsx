@@ -1767,7 +1767,7 @@ export type TagShowQueryVariables = Exact<{
 }>;
 
 
-export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, description?: string | null, title: string, display_prices: boolean, entries: Array<{ __typename?: 'TagEntry', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }, price?: { __typename?: 'Price', amount: string, was?: string | null } | null }> } };
+export type TagShowQuery = { __typename?: 'Query', tag: { __typename?: 'Tag', id: string, slug: string, state: State, visibility: VisibilityEnum, description?: string | null, title: string, display_prices: boolean, entries: Array<{ __typename?: 'TagEntry', artwork: { __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }, price?: { __typename?: 'Price', amount: string, was?: string | null } | null }> } };
 
 export type TagSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -2289,6 +2289,8 @@ export const TagShowQueryDocument = gql`
   tag(id: $id) {
     id
     slug
+    state
+    visibility
     description(format: HTML)
     title
     display_prices

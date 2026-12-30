@@ -34,7 +34,12 @@ const TagsIndexPage = () => {
 
   return (
     <>
-      <Meta title="Damon Zucconi" />
+      <Meta
+        title="Artwork Collections"
+        description="Collections of artworks by Damon Zucconi."
+        items={tags.map(({ slug }) => `/tags/${slug}`)}
+        noIndex={!tags.length}
+      />
 
       <ArchiveGrid>
         {tags.map((tag) => {

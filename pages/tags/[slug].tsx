@@ -1,8 +1,13 @@
+import { isPublic } from "../../lib/seo";
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
 import { useRouter } from "next/router";
 import { Joined, Prose, Stack } from "@auspices/iris";
-import { TagSlugsQuery, useTagShowQuery } from "../../generated/graphql";
+import {
+  VisibilityEnum,
+  TagSlugsQuery,
+  useTagShowQuery,
+} from "../../generated/graphql";
 import { PageLayout } from "../../components/layouts/PageLayout";
 import { Loading } from "../../components/core/Loading";
 import { Meta } from "../../components/core/Meta";
@@ -19,6 +24,8 @@ const TAG_SHOW_QUERY = gql`
     tag(id: $id) {
       id
       slug
+      state
+      visibility
       description(format: HTML)
       title
       display_prices
@@ -58,7 +65,14 @@ export const TagShowPage = () => {
 
   return (
     <>
-      <Meta title={`${tag.title}`} />
+      <Meta
+        title={tag.title}
+        description={`Works by Damon Zucconi in ${tag.title}.`}
+        noIndex={
+          !isPublic(tag.state) || tag.visibility !== VisibilityEnum.Public
+        }
+        items={entries.map(({ artwork }) => `/artworks/${artwork.slug}`)}
+      />
 
       <Stack className="sections">
         <Joined direction="vertical" className="fit">
