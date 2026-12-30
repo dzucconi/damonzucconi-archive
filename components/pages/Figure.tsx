@@ -33,12 +33,14 @@ export const FIGURE_IMAGE_FRAGMENT = gql`
 
 type FigureProps = {
   image: Figure_ImageFragment;
+  fallbackAlt: string;
   zoomImages?: string[];
   zoomIndex?: number;
 };
 
 export const Figure: FC<FigureProps> = ({
   image,
+  fallbackAlt,
   zoomImages,
   zoomIndex = 0,
 }) => {
@@ -67,7 +69,7 @@ export const Figure: FC<FigureProps> = ({
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}
             height={image.display.height}
-            alt={title || description || ""}
+            alt={title || description || fallbackAlt}
           />
         </PlainButton>
       </ImageActions>

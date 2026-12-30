@@ -29,12 +29,14 @@ export const THUMBNAIL_IMAGE_FRAGMENT = gql`
 
 type ThumbnailProps = {
   image: Thumbnail_ImageFragment;
+  fallbackAlt: string;
   zoomImages?: string[];
   zoomIndex?: number;
 };
 
 export const Thumbnail: FC<ThumbnailProps> = ({
   image,
+  fallbackAlt,
   zoomImages,
   zoomIndex = 0,
 }) => {
@@ -53,7 +55,12 @@ export const Thumbnail: FC<ThumbnailProps> = ({
           meta={image.description || `${image.width}×${image.height}`}
           onClick={handleClick}
         >
-          <Preview image={image} alt={image.title ?? ""} />
+          <Preview
+            image={image}
+            alt={
+              image.title?.trim() || image.description?.trim() || fallbackAlt
+            }
+          />
         </FileTile>
       </ImageActions>{" "}
     </>
