@@ -61,6 +61,12 @@
 .sections {
   gap: 4rem;
 }
+.exhibited-works {
+  padding-top: 1rem;
+}
+.exhibited-works[data-state="closed"] {
+  display: none;
+}
 .archive-grid {
   --tile: 9rem;
   align-items: start;

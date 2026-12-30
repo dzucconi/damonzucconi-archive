@@ -257,7 +257,7 @@ const ExhibitionsShowPage = () => {
                 <Icon name="down" />
               </Button>
             </DisclosureTrigger>
-            <DisclosureContent style={{ paddingTop: "1rem" }}>
+            <DisclosureContent forceMount className="exhibited-works">
               <ArchiveGrid>
                 {exhibition.artworks.map((artwork) => (
                   <ThumbnailArtwork key={artwork.id} artwork={artwork} />
