@@ -104,7 +104,9 @@ const ARTWORKS_RESOURCES_QUERY = gql`
 `;
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="section-label">{children}</h2>
+  <h2 className="section-label" data-iris-size="xsmall">
+    {children}
+  </h2>
 );
 type DownloadButtonProps = {
   url: string;
@@ -225,6 +227,7 @@ export const ArtworksResourcesPage = () => {
             <SectionLabel>Description</SectionLabel>
 
             <Prose
+              size="small"
               className="description resource-description"
               dangerouslySetInnerHTML={{ __html: artwork.description }}
             />

@@ -530,7 +530,12 @@ const BioPage = () => {
               </Fragment>
             ))}
           </div>
-          <Link className="section-label" href={router.asPath} target="_blank">
+          <Link
+            className="section-label"
+            data-iris-size="xsmall"
+            href={router.asPath}
+            target="_blank"
+          >
             {wordCount} / {characterCount}
           </Link>
         </Stack>

@@ -457,7 +457,11 @@ const ZoomViewer: FC<ZoomProps> = ({
         <Icon name="close" />
       </PlainButton>
       {hasMultipleImages && (
-        <div className={styles.count} data-visible={showControls}>
+        <div
+          className={styles.count}
+          data-iris-size="xsmall"
+          data-visible={showControls}
+        >
           {index + 1} / {sources.length}
         </div>
       )}

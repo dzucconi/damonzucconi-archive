@@ -178,6 +178,7 @@ export const ArtworksShowPage = () => {
 
               <a
                 className="open-work"
+                data-iris-size="xsmall"
                 href={artwork.src}
                 target="_blank"
                 tabIndex={-1}
@@ -236,7 +237,7 @@ export const ArtworksShowPage = () => {
             {nonAudioAttachments.map((attachment) => {
               return (
                 <a
-                  className="external work-link"
+                  className="external"
                   key={attachment.url}
                   href={attachment.url}
                   target="_blank"
@@ -253,7 +254,7 @@ export const ArtworksShowPage = () => {
             {nonAudioLinks.map((link) => {
               return (
                 <a
-                  className="external work-link"
+                  className="external"
                   key={link.url}
                   href={link.url}
                   target="_blank"
