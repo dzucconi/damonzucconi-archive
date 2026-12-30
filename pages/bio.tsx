@@ -449,7 +449,10 @@ const BioPage = () => {
 
   return (
     <>
-      <Meta title="Bio" />
+      <Meta
+        title="Bio"
+        description="Biography of Damon Zucconi."
+      />
 
       <Stack className="section">
         <Joined size="small" className="fit bio-controls" direction="vertical">

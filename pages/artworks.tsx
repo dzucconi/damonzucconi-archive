@@ -25,7 +25,11 @@ const ArtworksArtworksPage = () => {
 
   return (
     <>
-      <Meta title="Damon Zucconi" />
+      <Meta
+        title="Artworks"
+        description="Artworks by Damon Zucconi, with images, titles and years."
+        items={artworks.map(({ slug }) => `/artworks/${slug}`)}
+      />
 
       <ArchiveGrid>
         {artworks.map((artwork) => {

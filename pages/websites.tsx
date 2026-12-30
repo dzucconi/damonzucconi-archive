@@ -37,7 +37,11 @@ const WebsitesPage = () => {
 
   return (
     <>
-      <Meta title="Only Websites" />
+      <Meta
+        title="Websites"
+        description="Links to websites by Damon Zucconi."
+        items={links.map(({ url }) => url)}
+      />
 
       <Stack className="section">
         {links.map((link) => (

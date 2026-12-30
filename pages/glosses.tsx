@@ -31,7 +31,11 @@ const GlossesPage = () => {
 
   return (
     <>
-      <Meta title="Glosses" />
+      <Meta
+        title="Glosses"
+        description="Texts accompanying works by Damon Zucconi."
+        items={artworks.map(({ slug }) => `/artworks/${slug}`)}
+      />
 
       <Stack className="section">
         {artworks.map((artwork) => (

@@ -151,7 +151,11 @@ const ArtworksTablePage = () => {
 
   return (
     <main className="sheet">
-      <Meta title="Damon Zucconi" />
+      <Meta
+        title="Index of Artworks"
+        description="A searchable index of works by Damon Zucconi, sortable by title, material, year, dimensions and duration."
+        items={artworks.map(({ slug }) => `/artworks/${slug}`)}
+      />
 
       <Joined>
         <Back size="large" />
