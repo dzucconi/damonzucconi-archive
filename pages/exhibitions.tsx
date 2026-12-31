@@ -11,6 +11,7 @@ import { FileLink } from "@auspices/iris";
 import Link from "next/link";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 
@@ -46,8 +47,10 @@ export const EXHIBITIONS_INDEX_QUERY = gql`
 
 const ExhibitionsIndexPage = ({
   variables = DEFAULT_FILTERS,
+  filtered = false,
 }: {
   variables?: ExhibitionsIndexQueryVariables;
+  filtered?: boolean;
 }) => {
   const [{ fetching, error, data }] = useExhibitionsIndexQuery({
     variables,
@@ -62,10 +65,20 @@ const ExhibitionsIndexPage = ({
   }
 
   const { exhibitions } = data;
+  const path =
+    variables.kind === ExhibitionKind.Group
+      ? "/exhibitions/group"
+      : "/exhibitions/solo";
 
   return (
     <>
-      <Meta title="Exhibitions" />
+      <Meta
+        {...PAGE_COPY[path]}
+        canonicalUrl={path}
+        noIndex={filtered}
+        noFollow={false}
+        items={exhibitions.map(({ slug }) => `/exhibitions/${slug}`)}
+      />
 
       <ArchiveGrid>
         {exhibitions.map((exhibition) => {

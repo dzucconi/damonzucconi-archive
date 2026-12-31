@@ -14,6 +14,7 @@ import {
 } from "../generated/graphql";
 import { Back } from "../components/core/Back";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 
@@ -151,7 +152,10 @@ const ArtworksTablePage = () => {
 
   return (
     <main className="sheet">
-      <Meta title="Damon Zucconi" />
+      <Meta
+        {...PAGE_COPY["/table"]}
+        items={artworks.map(({ slug }) => `/artworks/${slug}`)}
+      />
 
       <Joined>
         <Back size="large" />

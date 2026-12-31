@@ -8,6 +8,9 @@ import {
 } from "@auspices/iris";
 import { DefinitionList } from "../components/core/DefinitionList";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
+import { artist } from "../lib/seo";
+import { PROFILES } from "../lib/site";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { useTheme } from "next-themes";
 
@@ -22,7 +25,10 @@ const InformationPage = () => {
 
   return (
     <>
-      <Meta title="Information" />
+      <Meta
+        {...PAGE_COPY["/information"]}
+        entity={{ "@type": "ProfilePage", mainEntity: { "@id": artist["@id"] } }}
+      />
 
       <Stack className="section">
         <DefinitionList
@@ -36,36 +42,7 @@ const InformationPage = () => {
                   definition: "mail@damonzucconi.com",
                   href: "mailto:mail@damonzucconi.com",
                 },
-                {
-                  term: "X",
-                  definition: "@dzucconi",
-                  href: "https://twitter.com/dzucconi",
-                  target: "_blank",
-                },
-                {
-                  term: "Instagram",
-                  definition: "@damonzucconi",
-                  href: "https://instagram.com/damonzucconi",
-                  target: "_blank",
-                },
-                {
-                  term: "Are.na",
-                  definition: "are.na/damon-zucconi",
-                  href: "https://www.are.na/damon-zucconi",
-                  target: "_blank",
-                },
-                {
-                  term: "Github",
-                  definition: "@dzucconi",
-                  href: "https://github.com/dzucconi",
-                  target: "_blank",
-                },
-                {
-                  term: "Spotify",
-                  definition: "spotify:4QC1cXBGcYNXkMchdzPzrx",
-                  href: "https://open.spotify.com/artist/4QC1cXBGcYNXkMchdzPzrx?si=d2vbeZo7ScmaUXF072YttQ",
-                  target: "_blank",
-                },
+                ...PROFILES.map((profile) => ({ ...profile, target: "_blank" })),
               ],
             },
           ]}

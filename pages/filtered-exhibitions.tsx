@@ -51,5 +51,5 @@ export async function getServerSideProps({
     "Cache-Control",
     "public, s-maxage=60, stale-while-revalidate=60",
   );
-  return { props: { ...result.props, variables } };
+  return { props: { ...result.props, variables, filtered: true } };
 }

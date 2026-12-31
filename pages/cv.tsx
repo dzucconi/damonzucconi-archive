@@ -1,6 +1,9 @@
+import Link from "next/link";
+import { CV_CATEGORIES } from "../lib/bio";
 import { gql } from "urql";
 import { Cell, Joined, Stack } from "@auspices/iris";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { useCvPageQuery } from "../generated/graphql";
@@ -42,7 +45,7 @@ export const CvPage = () => {
 
   return (
     <>
-      <Meta title="CV" />
+      <Meta {...PAGE_COPY["/cv"]} />
 
       <Stack className="section">
         {data.cv.categories.map((category) => (
@@ -52,7 +55,15 @@ export const CvPage = () => {
             key={category.name}
             className="fit"
           >
-            <Cell className="cv-label">{category.name}</Cell>
+            <Cell className="cv-label">
+              {category.name === CV_CATEGORIES.soloExhibitions ? (
+                <Link href="/exhibitions/solo">{category.name}</Link>
+              ) : category.name === CV_CATEGORIES.groupExhibitions ? (
+                <Link href="/exhibitions/group">{category.name}</Link>
+              ) : (
+                category.name
+              )}
+            </Cell>
 
             <Joined direction="vertical">
               {category.years.map((year, i) => {

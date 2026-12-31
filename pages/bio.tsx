@@ -17,6 +17,7 @@ import { useRouter } from "next/router";
 import { ChangeEvent, FC, Fragment, useEffect, useMemo, useState } from "react";
 
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { CvPageQueryDocument, useCvPageQuery } from "../generated/graphql";
@@ -449,7 +450,7 @@ const BioPage = () => {
 
   return (
     <>
-      <Meta title="Bio" />
+      <Meta {...PAGE_COPY["/bio"]} />
 
       <Stack className="section">
         <Joined size="small" className="fit bio-controls" direction="vertical">

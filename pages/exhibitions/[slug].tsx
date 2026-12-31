@@ -1,3 +1,4 @@
+import { exhibitionMeta, datedTitle, isPublic } from "../../lib/seo";
 import { LinksDropdown } from "../../components/pages/LinksDropdown";
 import { ArchiveGrid } from "../../components/core/Page";
 import { PageLayout } from "../../components/layouts/PageLayout";
@@ -37,6 +38,11 @@ import { ReactNode } from "react";
 const EXHIBITIONS_SHOW_QUERY = gql`
   query ExhibitionsShowQuery($id: ID!) {
     exhibition(id: $id) {
+      slug
+      state
+      country
+      startISO: start_date(format: "%Y-%m-%d")
+      endISO: end_date(format: "%Y-%m-%d")
       title
       venue
       city
@@ -71,6 +77,11 @@ const EXHIBITIONS_SHOW_QUERY = gql`
       images(state: [SELECTED, PUBLISHED]) {
         id
         ...Thumbnail_image
+        display: resized(width: 1200, height: 1200) {
+          srcs: urls {
+            _1x
+          }
+        }
       }
       metaImages: images(state: [SELECTED, PUBLISHED], limit: 1) {
         ...Meta_image
@@ -187,9 +198,8 @@ const ExhibitionsShowPage = () => {
   return (
     <>
       <Meta
-        title={`${exhibition.title} (${exhibition.year})`}
-        description={exhibition.descriptionPlain ?? ""}
-        image={exhibition.metaImages?.[0]?.resized?.urls?.src}
+        {...exhibitionMeta(exhibition)}
+        noIndex={!isPublic(exhibition.state)}
       />
 
       <Stack className="sections">
@@ -230,6 +240,7 @@ const ExhibitionsShowPage = () => {
                 <Thumbnail
                   key={image.id}
                   image={image}
+                  fallbackAlt={datedTitle(exhibition.title, exhibition.year)}
                   zoomImages={zoomImages}
                   zoomIndex={i}
                 />
@@ -246,7 +257,7 @@ const ExhibitionsShowPage = () => {
                 <Icon name="down" />
               </Button>
             </DisclosureTrigger>
-            <DisclosureContent style={{ paddingTop: "1rem" }}>
+            <DisclosureContent keepMounted className="exhibited-works">
               <ArchiveGrid>
                 {exhibition.artworks.map((artwork) => (
                   <ThumbnailArtwork key={artwork.id} artwork={artwork} />

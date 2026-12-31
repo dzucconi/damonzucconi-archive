@@ -37,10 +37,10 @@
   dependencies:
     node-fetch "^2.6.1"
 
-"@auspices/iris@0.1.4":
-  version "0.1.4"
-  resolved "https://registry.npmjs.org/@auspices/iris/-/iris-0.1.4.tgz#b4220a1bf4561b5b4fc903f5520b08b18aebff37"
-  integrity sha512-m05iol4qGBjgtptL4utrl6jzBUYxCYvy+i+WtPAmYfLOWKLbrskM8200Hu57vd4G6/RuxHU2scILqstOHtrEVw==
+"@auspices/iris@0.2.0":
+  version "0.2.0"
+  resolved "https://registry.npmjs.org/@auspices/iris/-/iris-0.2.0.tgz#d825316f9f1340b93621862eb926732f452b0e72"
+  integrity sha512-pQ+V+iS+x8DPk264FE10Tj+ZfU8wNk9q62NNUtXDLdWd4j9lpIrV4goSEjEhMUeDfTxhW6I3lsuSbDUl1ztgRg==
   dependencies:
     radix-ui "^1.10.0"
 

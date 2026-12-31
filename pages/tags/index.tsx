@@ -2,6 +2,7 @@ import { ArchiveGrid } from "../../components/core/Page";
 import { State, useTagsIndexQuery } from "../../generated/graphql";
 import { NavigationLayout } from "../../components/layouts/NavigationLayout";
 import { Loading } from "../../components/core/Loading";
+import { PAGE_COPY } from "../../lib/pageCopy";
 import { Meta } from "../../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../../lib/urql";
 import { gql } from "urql";
@@ -34,7 +35,11 @@ const TagsIndexPage = () => {
 
   return (
     <>
-      <Meta title="Damon Zucconi" />
+      <Meta
+        {...PAGE_COPY["/tags"]}
+        items={tags.map(({ slug }) => `/tags/${slug}`)}
+        noIndex={!tags.length}
+      />
 
       <ArchiveGrid>
         {tags.map((tag) => {

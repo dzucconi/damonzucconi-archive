@@ -1,3 +1,4 @@
+import { artworkMeta, datedTitle, isPublic } from "../../lib/seo";
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
 import { LinksDropdown } from "../../components/pages/LinksDropdown";
@@ -39,6 +40,7 @@ const ARTWORKS_SHOW_QUERY = gql`
       ...Tombstone_artwork
       id
       slug
+      state
       src
       title
       year
@@ -142,11 +144,7 @@ export const ArtworksShowPage = () => {
 
   return (
     <>
-      <Meta
-        title={`${artwork.title} (${artwork.year})`}
-        description={artwork.descriptionPlain ?? ""}
-        image={artwork.metaImages?.[0]?.resized?.urls?.src}
-      />
+      <Meta {...artworkMeta(artwork)} noIndex={!isPublic(artwork.state)} />
 
       <Stack className="sections">
         <Joined direction="vertical" className="fit">
@@ -204,6 +202,7 @@ export const ArtworksShowPage = () => {
                 <Figure
                   key={image.id}
                   image={image}
+                  fallbackAlt={datedTitle(artwork.title, artwork.year)}
                   zoomImages={figureZoomImages}
                   zoomIndex={i}
                 />
@@ -221,6 +220,7 @@ export const ArtworksShowPage = () => {
                   <Thumbnail
                     key={image.id}
                     image={image}
+                    fallbackAlt={datedTitle(artwork.title, artwork.year)}
                     zoomImages={thumbnailZoomImages}
                     zoomIndex={i}
                   />

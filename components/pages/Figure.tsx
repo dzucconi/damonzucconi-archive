@@ -1,6 +1,5 @@
-import { ArchiveImage } from "./ArchiveImage";
+import { Image, PlainButton } from "@auspices/iris";
 import { gql } from "urql";
-import { PlainButton } from "@auspices/iris";
 import { FC } from "react";
 import { Figure_ImageFragment } from "../../generated/graphql";
 import { ImageActions } from "../core/ImageActions";
@@ -33,12 +32,14 @@ export const FIGURE_IMAGE_FRAGMENT = gql`
 
 type FigureProps = {
   image: Figure_ImageFragment;
+  fallbackAlt: string;
   zoomImages?: string[];
   zoomIndex?: number;
 };
 
 export const Figure: FC<FigureProps> = ({
   image,
+  fallbackAlt,
   zoomImages,
   zoomIndex = 0,
 }) => {
@@ -60,14 +61,14 @@ export const Figure: FC<FigureProps> = ({
           aria-label="Zoom image"
           onClick={handleClick}
         >
-          <ArchiveImage
+          <Image
             indicator
             placeholder={image.placeholder ?? undefined}
             src={image.display.srcs._1x}
             srcSet={image.display.srcs._2x + " 2x"}
             width={image.display.width}
             height={image.display.height}
-            alt={title || description || ""}
+            alt={title || description || fallbackAlt}
           />
         </PlainButton>
       </ImageActions>

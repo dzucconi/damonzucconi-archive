@@ -61,6 +61,9 @@
 .sections {
   gap: 4rem;
 }
+.exhibited-works {
+  padding-top: 1rem;
+}
 .archive-grid {
   --tile: 9rem;
   align-items: start;
