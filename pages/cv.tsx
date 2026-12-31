@@ -59,9 +59,9 @@ export const CvPage = () => {
           >
             <Cell className="cv-label">
               {category.name === CV_CATEGORIES.soloExhibitions ? (
-                <Link href="/exhibitions">{category.name}</Link>
+                <Link href="/exhibitions/solo">{category.name}</Link>
               ) : category.name === CV_CATEGORIES.groupExhibitions ? (
-                <Link href="/group-exhibitions">{category.name}</Link>
+                <Link href="/exhibitions/group">{category.name}</Link>
               ) : (
                 category.name
               )}

@@ -69,13 +69,13 @@ const ExhibitionsIndexPage = ({
   return (
     <>
       <Meta
-        title={group ? "Group Exhibitions" : "Exhibitions"}
+        title={group ? "Group Exhibitions" : "Solo Exhibitions"}
         description={
           group
             ? "Group exhibitions featuring work by Damon Zucconi."
             : "Exhibitions of work by Damon Zucconi."
         }
-        canonicalUrl={group ? "/group-exhibitions" : "/exhibitions"}
+        canonicalUrl={group ? "/exhibitions/group" : "/exhibitions/solo"}
         noIndex={filtered}
         noFollow={false}
         items={exhibitions.map(({ slug }) => `/exhibitions/${slug}`)}

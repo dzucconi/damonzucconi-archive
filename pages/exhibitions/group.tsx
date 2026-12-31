@@ -1,10 +1,10 @@
-import { NavigationLayout } from "../components/layouts/NavigationLayout";
-import { ExhibitionKind } from "../generated/graphql";
-import { buildGetStaticProps } from "../lib/urql";
+import { NavigationLayout } from "../../components/layouts/NavigationLayout";
+import { ExhibitionKind } from "../../generated/graphql";
+import { buildGetStaticProps } from "../../lib/urql";
 import ExhibitionsIndexPage, {
   DEFAULT_FILTERS,
   EXHIBITIONS_INDEX_QUERY,
-} from "./exhibitions";
+} from "../exhibitions";
 
 const variables = { ...DEFAULT_FILTERS, kind: ExhibitionKind.Group };
 
