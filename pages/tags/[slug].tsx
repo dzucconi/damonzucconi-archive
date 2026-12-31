@@ -1,4 +1,4 @@
-import { isPublic } from "../../lib/seo";
+import { isPublic, summary } from "../../lib/seo";
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
 import { useRouter } from "next/router";
@@ -67,7 +67,7 @@ export const TagShowPage = () => {
     <>
       <Meta
         title={tag.title}
-        description={`Works by Damon Zucconi in ${tag.title}.`}
+        description={summary(tag.description)}
         noIndex={
           !isPublic(tag.state) || tag.visibility !== VisibilityEnum.Public
         }

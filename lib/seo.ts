@@ -24,7 +24,7 @@ export const website = {
 };
 
 // Some legacy "plain" notes still contain inline HTML.
-function summary(...parts: (string | null | undefined)[]) {
+export function summary(...parts: (string | null | undefined)[]) {
   const plain = parts
     .map((part) =>
       part
@@ -35,6 +35,7 @@ function summary(...parts: (string | null | undefined)[]) {
     .filter((part): part is string => Boolean(part))
     .map((part) => (/[.!?…]$/.test(part) ? part : part + "."))
     .join(" ");
+  if (!plain) return undefined;
   if (plain.length <= 180) return plain;
   const excerpt = plain.slice(0, 179).replace(/\s+\S*$/, "");
   const sentence = excerpt.match(/^.{65,}[.!?](?=\s|$)/);
@@ -67,8 +68,7 @@ export function artworkMeta(work: Artwork) {
   const show = work.exhibitions.length === 1 ? work.exhibitions[0] : undefined;
   const webApp = work.src && /\bweb application\b/i.test(work.material ?? "");
   const description = summary(
-    [`${title} by ${SITE_NAME}`, details].filter(Boolean).join(", "),
-    work.descriptionPlain?.trim() || work.gloss,
+    work.descriptionPlain?.trim() || work.gloss?.trim() || details,
     show &&
       `Exhibited in ${[show.title, show.venue, show.city].filter(Boolean).join(", ")}`,
   );
@@ -106,12 +106,7 @@ export function exhibitionMeta(show: Exhibition) {
     .filter(Boolean)
     .join(", ");
   const dates = [show.startISO, show.endISO].filter(Boolean).join(" – ");
-  const description = summary(
-    show.title,
-    place,
-    dates || show.year?.toString(),
-    show.descriptionPlain,
-  );
+  const description = summary(place, dates, show.descriptionPlain);
 
   return {
     title,
