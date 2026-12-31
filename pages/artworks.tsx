@@ -2,6 +2,7 @@ import { ArchiveGrid } from "../components/core/Page";
 import { State, useArtworksIndexQuery } from "../generated/graphql";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { ThumbnailArtwork } from "../components/pages/ThumbnailArtwork";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
@@ -26,8 +27,7 @@ const ArtworksArtworksPage = () => {
   return (
     <>
       <Meta
-        title="Artworks"
-        description="Artworks by Damon Zucconi, with images, titles and years."
+        {...PAGE_COPY["/artworks"]}
         items={artworks.map(({ slug }) => `/artworks/${slug}`)}
       />
 

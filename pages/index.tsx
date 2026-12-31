@@ -3,6 +3,7 @@ import { gql } from "urql";
 import { State, useArtworksIndexQuery } from "../generated/graphql";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import {
   ThumbnailArtwork,
@@ -39,8 +40,7 @@ const ArtworksIndexPage = () => {
   return (
     <>
       <Meta
-        title="Damon Zucconi"
-        description="Selected works by Damon Zucconi."
+        {...PAGE_COPY["/"]}
         items={artworks.map(({ slug }) => `/artworks/${slug}`)}
       />
 

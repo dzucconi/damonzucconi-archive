@@ -4,6 +4,7 @@ import { useWebsitesQuery } from "../generated/graphql";
 import { prettifyUrl } from "../lib/prettifyUrl";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 import { BackToTop } from "../components/core/BackToTop";
@@ -38,8 +39,7 @@ const WebsitesPage = () => {
   return (
     <>
       <Meta
-        title="Websites"
-        description="Links to websites by Damon Zucconi."
+        {...PAGE_COPY["/websites"]}
         items={links.map(({ url }) => url)}
       />
 

@@ -10,6 +10,7 @@ import { DefinitionList } from "../components/core/DefinitionList";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { artist } from "../lib/seo";
 import { PROFILES } from "../lib/site";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { useTheme } from "next-themes";
 
@@ -25,8 +26,7 @@ const InformationPage = () => {
   return (
     <>
       <Meta
-        title="Information"
-        description="Contact, representation, profiles and CV for artist Damon Zucconi."
+        {...PAGE_COPY["/information"]}
         entity={{ "@type": "ProfilePage", mainEntity: { "@id": artist["@id"] } }}
       />
 

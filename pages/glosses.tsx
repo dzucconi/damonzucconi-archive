@@ -2,6 +2,7 @@ import { Stack } from "@auspices/iris";
 import { gql } from "urql";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 import { useGlossesQuery } from "../generated/graphql";
@@ -32,8 +33,7 @@ const GlossesPage = () => {
   return (
     <>
       <Meta
-        title="Glosses"
-        description="Texts accompanying works by Damon Zucconi."
+        {...PAGE_COPY["/glosses"]}
         items={artworks.map(({ slug }) => `/artworks/${slug}`)}
       />
 

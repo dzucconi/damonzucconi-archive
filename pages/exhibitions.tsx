@@ -11,6 +11,7 @@ import { FileLink } from "@auspices/iris";
 import Link from "next/link";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 
@@ -64,18 +65,16 @@ const ExhibitionsIndexPage = ({
   }
 
   const { exhibitions } = data;
-  const group = variables.kind === ExhibitionKind.Group;
+  const path =
+    variables.kind === ExhibitionKind.Group
+      ? "/exhibitions/group"
+      : "/exhibitions/solo";
 
   return (
     <>
       <Meta
-        title={group ? "Group Exhibitions" : "Solo Exhibitions"}
-        description={
-          group
-            ? "Group exhibitions featuring work by Damon Zucconi."
-            : "Exhibitions of work by Damon Zucconi."
-        }
-        canonicalUrl={group ? "/exhibitions/group" : "/exhibitions/solo"}
+        {...PAGE_COPY[path]}
+        canonicalUrl={path}
         noIndex={filtered}
         noFollow={false}
         items={exhibitions.map(({ slug }) => `/exhibitions/${slug}`)}

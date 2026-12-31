@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { gql } from "urql";
 import type { SitemapQuery } from "../../generated/graphql";
+import { PAGE_COPY } from "../../lib/pageCopy";
 import { BASE_URL } from "../../lib/site";
 import { client } from "../../lib/urql";
 
@@ -52,21 +53,10 @@ function entry(path: string, date?: string, images: string[] = []) {
 }
 
 function sitemap({ artworks, exhibitions, tags }: SitemapQuery) {
-  const pages = [
-    "/",
-    "/artworks",
-    "/table",
-    "/websites",
-    "/exhibitions/solo",
-    "/exhibitions/group",
-    "/information",
-    "/bio",
-    "/cv",
-    "/glosses",
-  ];
-  if (tags.length) pages.push("/tags");
+  const urls = Object.keys(PAGE_COPY)
+    .filter((path) => path !== "/tags" || tags.length > 0)
+    .map((path) => entry(path));
 
-  const urls = pages.map((path) => entry(path));
   for (const [section, records] of Object.entries({
     artworks,
     exhibitions,

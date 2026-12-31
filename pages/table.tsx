@@ -14,6 +14,7 @@ import {
 } from "../generated/graphql";
 import { Back } from "../components/core/Back";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { buildGetStaticProps, withUrql } from "../lib/urql";
 
@@ -152,8 +153,7 @@ const ArtworksTablePage = () => {
   return (
     <main className="sheet">
       <Meta
-        title="Index of Artworks"
-        description="A searchable index of works by Damon Zucconi, sortable by title, material, year, dimensions and duration."
+        {...PAGE_COPY["/table"]}
         items={artworks.map(({ slug }) => `/artworks/${slug}`)}
       />
 

@@ -3,6 +3,7 @@ import { CV_CATEGORIES } from "../lib/bio";
 import { gql } from "urql";
 import { Cell, Joined, Stack } from "@auspices/iris";
 import { Loading } from "../components/core/Loading";
+import { PAGE_COPY } from "../lib/pageCopy";
 import { Meta } from "../components/core/Meta";
 import { NavigationLayout } from "../components/layouts/NavigationLayout";
 import { useCvPageQuery } from "../generated/graphql";
@@ -44,10 +45,7 @@ export const CvPage = () => {
 
   return (
     <>
-      <Meta
-        title="CV"
-        description="Damon Zucconi’s education, solo and group exhibitions, screenings, bibliography and publications."
-      />
+      <Meta {...PAGE_COPY["/cv"]} />
 
       <Stack className="section">
         {data.cv.categories.map((category) => (
