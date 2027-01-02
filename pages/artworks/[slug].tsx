@@ -1,3 +1,7 @@
+import {
+  Attachments,
+  ATTACHMENT_FILE_FRAGMENT,
+} from "../../components/pages/Attachments";
 import { artworkMeta, datedTitle, isPublic } from "../../lib/seo";
 import { ArchiveGrid } from "../../components/core/Page";
 import { gql } from "urql";
@@ -24,11 +28,7 @@ import {
 import { Loading } from "../../components/core/Loading";
 import { Meta, META_IMAGE_FRAGMENT } from "../../components/core/Meta";
 import { buildGetStaticProps, client, withUrql } from "../../lib/urql";
-import {
-  isAudioUrl,
-  AudioPlayerList,
-} from "../../components/pages/AudioPlayerList";
-import { useMemo } from "react";
+import { isAudioUrl } from "../../components/pages/AudioPlayerList";
 import {
   Resources,
   RESOURCES_ARTWORK_FRAGMENT,
@@ -48,9 +48,7 @@ const ARTWORKS_SHOW_QUERY = gql`
       description(format: HTML)
       descriptionPlain: description(format: PLAIN)
       attachments {
-        id
-        url
-        title
+        ...Attachment_file
       }
       links(kind: DEFAULT, state: PUBLISHED) {
         title
@@ -79,6 +77,7 @@ const ARTWORKS_SHOW_QUERY = gql`
     }
   }
   ${TOMBSTONE_ARTWORK_FRAGMENT}
+  ${ATTACHMENT_FILE_FRAGMENT}
   ${RESOURCES_ARTWORK_FRAGMENT}
   ${FIGURE_IMAGE_FRAGMENT}
   ${THUMBNAIL_IMAGE_FRAGMENT}
@@ -104,43 +103,9 @@ export const ArtworksShowPage = () => {
 
   const { artwork } = data;
 
-  const figureZoomImages = useMemo(
-    () => artwork.images.map((image) => image.zoom.srcs._1x),
-    [artwork.images],
-  );
-
-  const thumbnailZoomImages = useMemo(
-    () => artwork.images.map((image) => image.url),
-    [artwork.images],
-  );
-
-  const audioTracks = useMemo(
-    () =>
-      [
-        ...artwork.attachments.map((attachment) => ({
-          id: `attachment:${attachment.id}`,
-          title: attachment.title,
-          url: attachment.url,
-        })),
-        ...artwork.links.map((link) => ({
-          id: `link:${link.url}`,
-          title: link.title,
-          url: link.url,
-        })),
-      ].filter((track) => isAudioUrl(track.url)),
-    [artwork.attachments, artwork.links],
-  );
-
-  const nonAudioAttachments = useMemo(
-    () =>
-      artwork.attachments.filter((attachment) => !isAudioUrl(attachment.url)),
-    [artwork.attachments],
-  );
-
-  const nonAudioLinks = useMemo(
-    () => artwork.links.filter((link) => !isAudioUrl(link.url)),
-    [artwork.links],
-  );
+  const figureZoomImages = artwork.images.map((image) => image.zoom.srcs._1x);
+  const thumbnailZoomImages = artwork.images.map((image) => image.url);
+  const nonAudioLinks = artwork.links.filter((link) => !isAudioUrl(link.url));
 
   return (
     <>
@@ -230,24 +195,7 @@ export const ArtworksShowPage = () => {
           </div>
         )}
 
-        {audioTracks.length > 0 && <AudioPlayerList tracks={audioTracks} />}
-
-        {nonAudioAttachments.length > 0 && (
-          <Stack gap="small">
-            {nonAudioAttachments.map((attachment) => {
-              return (
-                <a
-                  className="external"
-                  key={attachment.url}
-                  href={attachment.url}
-                  target="_blank"
-                >
-                  {attachment.title}
-                </a>
-              );
-            })}
-          </Stack>
-        )}
+        <Attachments attachments={artwork.attachments} links={artwork.links} />
 
         {nonAudioLinks.length > 0 && (
           <Stack style={{ gap: ".25rem" }}>

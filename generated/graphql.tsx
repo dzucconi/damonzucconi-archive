@@ -594,6 +594,7 @@ export type Exhibition = {
   __typename?: 'Exhibition';
   artists: Array<Person>;
   artworks: Array<Artwork>;
+  attachments: Array<Attachment>;
   city?: Maybe<Scalars['String']>;
   country?: Maybe<Scalars['String']>;
   created_at: Scalars['String'];
@@ -618,6 +619,12 @@ export type Exhibition = {
 /** An exhibition */
 export type ExhibitionArtworksArgs = {
   state?: InputMaybe<Array<InputMaybe<State>>>;
+};
+
+
+/** An exhibition */
+export type ExhibitionAttachmentsArgs = {
+  state?: InputMaybe<Array<State>>;
 };
 
 
@@ -683,6 +690,7 @@ export type ExhibitionAttributes = {
 };
 
 export type ExhibitionEntityAttributes = {
+  attachment?: InputMaybe<AttachmentAttributes>;
   image?: InputMaybe<ImageAttributes>;
   link?: InputMaybe<LinkAttributes>;
 };
@@ -1545,6 +1553,7 @@ export type UpdateExhibitionAttributes = {
 };
 
 export type UpdateExhibitionEntityAttributes = {
+  attachment?: InputMaybe<UpdateAttachmentAttributes>;
   id: Scalars['ID'];
   image?: InputMaybe<UpdateImageAttributes>;
   link?: InputMaybe<UpdateLinkAttributes>;
@@ -1657,6 +1666,8 @@ export enum VisibilityEnum {
 
 export type Meta_ImageFragment = { __typename?: 'Image', resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', src: string } } };
 
+export type Attachment_FileFragment = { __typename?: 'Attachment', id: string, url: string, title?: string | null, file_name: string };
+
 export type Figure_ImageFragment = { __typename?: 'Image', placeholder?: string | null, id: string, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } } };
 
 export type Resources_ArtworkFragment = { __typename?: 'Artwork', productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> };
@@ -1696,7 +1707,7 @@ export type ArtworksShowQueryVariables = Exact<{
 }>;
 
 
-export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, state: State, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string, venue?: string | null, city?: string | null, year?: number | null }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
+export type ArtworksShowQuery = { __typename?: 'Query', artwork: { __typename?: 'Artwork', id: string, slug: string, state: State, src?: string | null, title: string, year: number, intent: ArtworkIntent, description?: string | null, material?: string | null, duration?: string | null, gloss?: string | null, collector_byline?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null, file_name: string }>, links: Array<{ __typename?: 'Link', title: string, url: string }>, exhibitions: Array<{ __typename?: 'Exhibition', slug: string, title: string, venue?: string | null, city?: string | null, year?: number | null }>, embeds: Array<{ __typename?: 'Embed', id: string, html: string }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, url: string, title?: string | null, description?: string | null, display: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string } }, zoom: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', src: string } } }>, dimensions?: { __typename?: 'Dimensions', inches: { __typename?: 'Dimension', to_s?: string | null }, centimeters: { __typename?: 'Dimension', to_s?: string | null } } | null, productionFiles: Array<{ __typename?: 'ProductionFile', id: string, title: string, description?: string | null, file_content_length?: any | null, url: string }>, sourceLinks: Array<{ __typename?: 'Link', id: string, title: string, description?: string | null, url: string }> } };
 
 export type ArtworkSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1745,7 +1756,7 @@ export type ExhibitionsShowQueryVariables = Exact<{
 }>;
 
 
-export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', slug: string, state: State, country?: string | null, title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, startISO?: string | null, endISO?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, links: Array<{ __typename?: 'Link', id: string, title: string, url: string, description?: string | null }>, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, display: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', src: string } } }> } };
+export type ExhibitionsShowQuery = { __typename?: 'Query', exhibition: { __typename?: 'Exhibition', slug: string, state: State, country?: string | null, title: string, venue?: string | null, city?: string | null, year?: number | null, start_date?: string | null, end_date?: string | null, external_url?: string | null, description?: string | null, startISO?: string | null, endISO?: string | null, start_year?: string | null, end_year?: string | null, descriptionPlain?: string | null, attachments: Array<{ __typename?: 'Attachment', id: string, url: string, title?: string | null, file_name: string }>, links: Array<{ __typename?: 'Link', id: string, title: string, url: string, description?: string | null }>, curators: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artists: Array<{ __typename?: 'Person', id: string, name: string, website_url?: string | null }>, artworks: Array<{ __typename?: 'Artwork', id: string, slug: string, title: string, material?: string | null, year: number, images: Array<{ __typename?: 'Image', placeholder?: string | null, id: string, resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }> }>, images: Array<{ __typename?: 'Image', id: string, placeholder?: string | null, width?: number | null, height?: number | null, title?: string | null, description?: string | null, url: string, display: { __typename?: 'ResizedImage', srcs: { __typename?: 'RetinaImage', _1x: string } }, thumb: { __typename?: 'ResizedImage', width: number, height: number, srcs: { __typename?: 'RetinaImage', _1x: string, _2x: string, _3x: string } } }>, metaImages: Array<{ __typename?: 'Image', resized: { __typename?: 'ResizedImage', width: number, height: number, urls: { __typename?: 'RetinaImage', src: string } } }> } };
 
 export type ExhibitionSlugsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -1802,6 +1813,14 @@ export const Meta_ImageFragmentDoc = gql`
       src: _1x
     }
   }
+}
+    `;
+export const Attachment_FileFragmentDoc = gql`
+    fragment Attachment_file on Attachment {
+  id
+  url
+  title
+  file_name
 }
     `;
 export const Figure_ImageFragmentDoc = gql`
@@ -1997,9 +2016,7 @@ export const ArtworksShowQueryDocument = gql`
     description(format: HTML)
     descriptionPlain: description(format: PLAIN)
     attachments {
-      id
-      url
-      title
+      ...Attachment_file
     }
     links(kind: DEFAULT, state: PUBLISHED) {
       title
@@ -2028,6 +2045,7 @@ export const ArtworksShowQueryDocument = gql`
   }
 }
     ${Tombstone_ArtworkFragmentDoc}
+${Attachment_FileFragmentDoc}
 ${Resources_ArtworkFragmentDoc}
 ${Figure_ImageFragmentDoc}
 ${Thumbnail_ImageFragmentDoc}
@@ -2223,6 +2241,9 @@ export const ExhibitionsShowQueryDocument = gql`
     start_year: start_date(format: "%Y")
     end_year: end_date(format: "%Y")
     external_url
+    attachments(state: [SELECTED, PUBLISHED]) {
+      ...Attachment_file
+    }
     links(state: [SELECTED, PUBLISHED]) {
       id
       title
@@ -2259,7 +2280,8 @@ export const ExhibitionsShowQueryDocument = gql`
     }
   }
 }
-    ${ThumbnailArtwork_ArtworkFragmentDoc}
+    ${Attachment_FileFragmentDoc}
+${ThumbnailArtwork_ArtworkFragmentDoc}
 ${Thumbnail_ImageFragmentDoc}
 ${Meta_ImageFragmentDoc}`;
 
