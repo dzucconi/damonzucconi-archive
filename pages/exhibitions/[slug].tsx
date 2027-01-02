@@ -1,3 +1,7 @@
+import {
+  Attachments,
+  ATTACHMENT_FILE_FRAGMENT,
+} from "../../components/pages/Attachments";
 import { exhibitionMeta, datedTitle, isPublic } from "../../lib/seo";
 import { LinksDropdown } from "../../components/pages/LinksDropdown";
 import { ArchiveGrid } from "../../components/core/Page";
@@ -52,6 +56,9 @@ const EXHIBITIONS_SHOW_QUERY = gql`
       start_year: start_date(format: "%Y")
       end_year: end_date(format: "%Y")
       external_url
+      attachments(state: [SELECTED, PUBLISHED]) {
+        ...Attachment_file
+      }
       links(state: [SELECTED, PUBLISHED]) {
         id
         title
@@ -88,6 +95,7 @@ const EXHIBITIONS_SHOW_QUERY = gql`
       }
     }
   }
+  ${ATTACHMENT_FILE_FRAGMENT}
   ${THUMBNAIL_ARTWORK_FRAGMENT}
   ${THUMBNAIL_IMAGE_FRAGMENT}
   ${META_IMAGE_FRAGMENT}
@@ -232,6 +240,8 @@ const ExhibitionsShowPage = () => {
             dangerouslySetInnerHTML={{ __html: exhibition.description }}
           />
         )}
+
+        <Attachments attachments={exhibition.attachments} />
 
         {exhibition.images.length > 0 && (
           <ArchiveGrid>
